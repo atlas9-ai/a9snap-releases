@@ -1,0 +1,13 @@
+{
+  "version": "0.23.0",
+  "notes": "- **Dragging captures out of the strip is better.** Press on a card and drag it into a chat, an email, an upload box or a folder: the saved file goes, under its own name. Pictures, recordings and GIFs alike, free.\n- **What you see.** The card's thumbnail follows the pointer, with a count badge when you drag several.\n- **Several at once** now arrive in the order the strip shows them, newest first (before, oldest first). **Copy** is unchanged and still pastes oldest first.\n- **A click stays a click.** A drag starts at Windows' own drag distance. Letting go over the strip now cancels, as **Esc** does, and the strip stays open; after a drop it closes as it does after **Copy**.\n- **Always a copy.** The drag offers copy and nothing else, so no target is asked to move your capture.\n- **A file that is gone** is left out, and its card says **No preview**. Before, one missing file stopped the whole drag.\n- **Secure captures** are not in the strip and a drag can't carry one; no unlocked copy is ever written.\n- **Microsoft Store copy:** the drag hands over the file's real place, also for a screenshots folder under AppData.\n- **Private.** Nothing leaves the PC. The log says that a drag started, how many files and how it ended, never a name or a folder.\n- **Windows limit.** A drop onto an app running as administrator isn't allowed by Windows; Copy and paste still work there.\n- **Manual.** The strip page covers dragging out, several at once, secure captures and the administrator limit.\n- **Tests.** Unit tests cover what each selection carries, secure and missing files, the copy-only effect and the log lines; `scripts/e2e/dragout.mjs` drags on the real app into a test drop target and into File Explorer's own folder drop target.",
+  "pub_date": "2026-12-05T18:13:31Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNTF0a0tNMExDb0o3dTZDbnBFSyt3bTE2MWlNck5OaTZSaFViMUxRdC9Ra2xvdnFwWmZDQ1pZWWlhaThDRVJqckRDVzluK1hNL2FZcUdnY2ZRY3VlTE9aY1h4UWllT1FJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDk0Mzk4CWZpbGU6QTkgU25hcF8wLjIzLjBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMjMuMApHRHhkODFxVTR2TERsOEg4UitJNEdURUpWcUdVSUx0TktWdFd1WjZYTU1LUjdtS0VPZDNDNWlnTDc0dnNmSFJzSDlkL09WRVlFWVpnZU10VzY2NlJBQT09Cg==",
+      "url": "https://github.com/atlas9-ai/a9snap-releases/releases/download/v0.23.0/A9Snap_0.23.0_x64-setup.exe"
+    }
+  },
+  "installer_sha256": "2624b0b64834de68411dace208b2de79c2ff300e32baab4bbe8c0b1a142c5a79",
+  "installer_size": 4694478
+}

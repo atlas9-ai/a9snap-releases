@@ -68,7 +68,7 @@
       <p class="docs-crumb"><a href="/docs/">Manual</a> · Reference</p>
       <h1>Keyboard shortcuts</h1>
       <p class="docs-lead">Every key A9 Snap uses, what each does, its default, and where you can change it.</p>
-      <p class="docs-updated">Last updated for A9 Snap 0.20.0</p>
+      <p class="docs-updated">Last updated for A9 Snap 0.24.0</p>
       <p>A9 Snap has two kinds of keys. <strong>Global hotkeys</strong> work from any app, even when no A9 Snap window is open. You can change these. <strong>Window keys</strong> work only while the strip or the editor is in front. These are fixed.</p>
 <p>Keys are written like <kbd>Alt</kbd>+<kbd>Z</kbd>, which means hold <kbd>Alt</kbd> and press <kbd>Z</kbd>.</p>
 <h2 id="global-hotkeys">Global hotkeys<a class="anchor" href="#global-hotkeys" aria-label="Link to Global hotkeys">#</a></h2>
@@ -112,26 +112,30 @@
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody>
 <tr><td><kbd>V</kbd></td><td>Select tool.</td></tr>
 <tr><td><kbd>A</kbd></td><td>Arrow.</td></tr>
+<tr><td><kbd>L</kbd></td><td>Line. <kbd>Shift</kbd> keeps it level, upright or at 45 degrees.</td></tr>
 <tr><td><kbd>B</kbd></td><td>Box.</td></tr>
 <tr><td><kbd>E</kbd></td><td>Ellipse.</td></tr>
+<tr><td><kbd>K</kbd></td><td><a href="/docs/mark-up-a-screenshot/#callouts">Callout</a>: a shape you type in.</td></tr>
+<tr><td><kbd>P</kbd></td><td>Pen.</td></tr>
 <tr><td><kbd>H</kbd></td><td>Highlight.</td></tr>
 <tr><td><kbd>T</kbd></td><td>Text.</td></tr>
 <tr><td><kbd>N</kbd></td><td>Steps: numbered circles.</td></tr>
 <tr><td><kbd>M</kbd></td><td>Stamps.</td></tr>
 <tr><td><kbd>U</kbd></td><td>Blur.</td></tr>
+<tr><td><kbd>S</kbd></td><td><a href="/docs/mark-up-a-screenshot/#spotlight">Spotlight</a>: dims everything else.</td></tr>
 <tr><td><kbd>C</kbd></td><td>Crop.</td></tr>
 <tr><td><kbd>R</kbd></td><td>Redact (Pro): blurs every email address, phone number and card number, and your own patterns and words. See <a href="/docs/auto-redact/">Auto-redact</a>.</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Undo.</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Y</kbd> or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td><td>Redo.</td></tr>
 <tr><td><kbd>Delete</kbd> or <kbd>Backspace</kbd></td><td>Removes the selected shape.</td></tr>
-<tr><td><kbd>Enter</kbd></td><td>Finishes a text or applies a crop.</td></tr>
-<tr><td><kbd>Shift</kbd>+<kbd>Enter</kbd></td><td>New line in a text.</td></tr>
+<tr><td><kbd>Enter</kbd></td><td>Finishes a text or a callout, or applies a crop. With a callout, box or ellipse selected, types in it.</td></tr>
+<tr><td><kbd>Shift</kbd>+<kbd>Enter</kbd></td><td>New line in a text or a callout.</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Saves over the capture, copies it and closes. Same as <strong>Done</strong>.</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>Saves as the next numbered file. Same as <strong>Save as new</strong>.</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>0</kbd></td><td>Shows the picture at 100%.</td></tr>
 <tr><td><kbd>Ctrl</kbd>+scroll</td><td>Zooms around the pointer.</td></tr>
 <tr><td><kbd>Space</kbd>+drag</td><td>Moves around a zoomed picture.</td></tr>
-<tr><td><kbd>Esc</kbd></td><td>Leaves a text, a drag or a crop first. With unsaved changes it then asks <strong>Save your changes?</strong> Otherwise it closes.</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Leaves a text, a drag or a crop first (words typed in a callout, box or ellipse are kept). With unsaved changes it then asks <strong>Save your changes?</strong> Otherwise it closes.</td></tr>
 </tbody></table></div>
 <h2 id="in-a9-view">In A9 View<a class="anchor" href="#in-a9-view" aria-label="Link to In A9 View">#</a></h2>
 <p>See <a href="/docs/viewer/">A9 View</a>.</p>
@@ -176,6 +180,7 @@
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody>
 <tr><td><kbd>E</kbd> or <kbd>Esc</kbd></td><td>Leave editing (asks first when there are unsaved changes).</td></tr>
 <tr><td><kbd>O</kbd></td><td>Ellipse (<kbd>E</kbd> leaves editing here).</td></tr>
+<tr><td><kbd>L</kbd>, <kbd>K</kbd>, <kbd>P</kbd>, <kbd>S</kbd></td><td>Line, Callout, Pen and Spotlight, as in the editor window. While you are only viewing, <kbd>P</kbd> opens Ready to send and <kbd>S</kbd> saves a video frame.</td></tr>
 <tr><td><kbd>Left</kbd> and <kbd>Right</kbd>, the wheel</td><td>Move to another picture, asking first when there are unsaved changes. <kbd>Ctrl</kbd>+wheel zooms.</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Saves over a capture, or <strong>Save a copy</strong> next to any other picture.</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td><strong>Save as new capture</strong>, for every picture.</td></tr>
@@ -211,7 +216,7 @@
 <footer>
   <div class="wrap">
     <span class="brand foot-brand" role="img" aria-label="A9 Snap"><svg class="mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect x=".5" y=".5" width="63" height="63" rx="15.5" fill="#17181B" stroke="#2A2C31"/><path d="M15 25V15h10M39 15h10v10M49 39v10H39M25 49H15V39" fill="none" stroke="#C8F31D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="6" fill="#E5484D"/></svg><svg class="a9" viewBox="0 0 68 64" aria-hidden="true"><path class="a" d="M0.03 54.91L13.43 8.62Q13.61 8 14.25 8L26.44 8Q27.08 8 27.26 8.62L30.35 19.29Q30.33 19.34 30.31 19.39Q27.97 25.93 30.1 32.54Q32.06 38.63 37.05 42.46L40.66 54.91Q40.75 55.25 40.58 55.56Q40.41 56 40.07 56Q39.96 56 39.84 56L28.87 56Q28.23 56 28.05 55.38L25.79 47.47L14.9 47.47L12.64 55.38Q12.46 56 11.82 56L0.85 56Q0.5 56 0.25 55.75Q0 55.5 0 55.15Q0 55.03 0.03 54.91ZM20.35 26.78L17.56 37.24L23.13 37.24Z"/><path fill="#E5484D" d="M65.87 34.57L55.18 55.53Q54.95 56 54.42 56L44.58 56Q44.23 56 43.98 55.75Q43.73 55.5 43.73 55.15Q43.73 54.94 43.82 54.76L49.03 44.54Q43.68 44.41 39.18 41.3Q34.08 37.77 32.19 31.87Q30.29 25.97 32.37 20.13Q34.46 14.29 39.66 10.93Q44.87 7.56 51.05 8Q57.22 8.55 61.83 12.71Q66.43 16.86 67.55 22.95Q68.68 29.05 65.87 34.57ZM56.89 26.27Q56.89 23.25 54.75 21.11Q52.61 18.96 49.58 18.96Q46.56 18.96 44.42 21.11Q42.27 23.25 42.27 26.27Q42.27 29.3 44.42 31.44Q46.56 33.58 49.58 33.58Q52.61 33.58 54.75 31.44Q56.89 29.3 56.89 26.27Z"/></svg><span class="snap">Snap</span><span class="by">An A9 Solutions product</span></span>
-    <div class="foot-links" role="navigation" aria-label="Footer"><a href="/docs/">Manual</a><a href="/docs/whats-new/">Changelog</a><a href="mailto:support@a9snap.com">support@a9snap.com</a><a class="ver" data-ver href="/docs/whats-new/">v0.23.0</a></div>
+    <div class="foot-links" role="navigation" aria-label="Footer"><a href="/docs/">Manual</a><a href="/docs/whats-new/">Changelog</a><a href="mailto:support@a9snap.com">support@a9snap.com</a><a class="ver" data-ver href="/docs/whats-new/">v0.24.0</a></div>
     <span class="mono">Point. Snap. Paste.</span>
   </div>
 </footer>

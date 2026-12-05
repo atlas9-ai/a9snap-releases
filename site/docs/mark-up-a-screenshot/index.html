@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark up a screenshot · A9 Snap Manual</title>
-<meta name="description" content="Open a capture in the editor and add an arrow, a box, some text, numbered steps, a stamp, a highlight, a blur or a crop, then send it.">
+<meta name="description" content="Open a capture in the editor and add an arrow, a line, a callout, some text, numbered steps, a highlight, a spotlight or a blur, then send it.">
 <link rel="canonical" href="https://a9snap.com/docs/mark-up-a-screenshot/">
 <meta name="theme-color" content="#0B0C0E">
 <meta name="color-scheme" content="dark">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="A9 Snap">
 <meta property="og:title" content="Mark up a screenshot · A9 Snap Manual">
-<meta property="og:description" content="Open a capture in the editor and add an arrow, a box, some text, numbered steps, a stamp, a highlight, a blur or a crop, then send it.">
+<meta property="og:description" content="Open a capture in the editor and add an arrow, a line, a callout, some text, numbered steps, a highlight, a spotlight or a blur, then send it.">
 <meta property="og:url" content="https://a9snap.com/docs/mark-up-a-screenshot/">
 <meta property="og:image" content="https://a9snap.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -67,9 +67,9 @@
     <article class="docs-article">
       <p class="docs-crumb"><a href="/docs/">Manual</a> · Editor</p>
       <h1>Mark up a screenshot</h1>
-      <p class="docs-lead">Open a capture in the editor and add an arrow, a box, some text, numbered steps, a stamp, a highlight, a blur or a crop, then send it.</p>
-      <p class="docs-updated">Last updated for A9 Snap 0.20.0</p>
-      <p>The editor is deliberately small. It has nine tools and nothing more, so marking up a screenshot takes a few seconds. Everything you draw stays editable until you save.</p>
+      <p class="docs-lead">Open a capture in the editor and add an arrow, a line, a callout, some text, numbered steps, a highlight, a spotlight or a blur, then send it.</p>
+      <p class="docs-updated">Last updated for A9 Snap 0.24.0</p>
+      <p>The editor is deliberately small: a row of tools and a few options, so marking up a screenshot takes a few seconds. Everything you draw stays editable until you save.</p>
 <p><figure class="shot"><img src="/img/docs/mark-up-a-screenshot-editor-1x.webp" srcset="/img/docs/mark-up-a-screenshot-editor-1x.webp 1x, /img/docs/mark-up-a-screenshot-editor.webp 2x" width="1180" height="820" alt="The editor with a box around a button, an arrow pointing at it and a short label" loading="lazy" decoding="async"><figcaption>The editor on a mock capture: a box, an arrow and a text label, with the toolbar above.</figcaption></figure></p>
 <h2 id="open-a-capture-in-the-editor">Open a capture in the editor<a class="anchor" href="#open-a-capture-in-the-editor" aria-label="Link to Open a capture in the editor">#</a></h2>
 <p>Pick whichever is closest:</p>
@@ -92,16 +92,37 @@
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Tool</th><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody>
 <tr><td>Select</td><td><kbd>V</kbd></td><td>Click a shape to select it, drag to move it, drag its handles to resize it. Change its colour or width, or press <kbd>Delete</kbd> to remove it.</td></tr>
 <tr><td>Arrow</td><td><kbd>A</kbd></td><td>Drag from the tail to where the head should be. The head is where you let go.</td></tr>
-<tr><td>Box</td><td><kbd>B</kbd></td><td>Drag out a rectangle outline.</td></tr>
-<tr><td>Ellipse</td><td><kbd>E</kbd></td><td>Drag out an oval outline.</td></tr>
+<tr><td>Line</td><td><kbd>L</kbd></td><td>Drag out a straight line. Hold <kbd>Shift</kbd> to keep it level, upright or at 45 degrees. See <a href="#line-and-pen">Line and Pen</a>.</td></tr>
+<tr><td>Box</td><td><kbd>B</kbd></td><td>Drag out a rectangle outline. Double-click inside it to <a href="#words-in-a-box-or-an-ellipse">type in it</a>.</td></tr>
+<tr><td>Ellipse</td><td><kbd>E</kbd></td><td>Drag out an oval outline. Double-click inside it to type in it.</td></tr>
+<tr><td>Callout</td><td><kbd>K</kbd></td><td>Drag out a shape and type in it. See <a href="#callouts">Callouts</a>.</td></tr>
+<tr><td>Pen</td><td><kbd>P</kbd></td><td>Press and draw freehand. See <a href="#line-and-pen">Line and Pen</a>.</td></tr>
 <tr><td>Highlight</td><td><kbd>H</kbd></td><td>Drag over what matters. It paints a translucent band, Volt by default.</td></tr>
 <tr><td>Text</td><td><kbd>T</kbd></td><td>Click, type, then press <kbd>Enter</kbd> to finish. <kbd>Shift</kbd>+<kbd>Enter</kbd> starts a new line. <kbd>Esc</kbd> cancels. The width sets the text size.</td></tr>
 <tr><td>Steps</td><td><kbd>N</kbd></td><td>Each click drops the next numbered circle (1, 2, 3 …) in the current colour and width. Drag while you place one to pull a pointer tail out of it.</td></tr>
 <tr><td>Stamps</td><td><kbd>M</kbd></td><td>Pick a stamp (check, cross, question, exclamation or star) from the row that appears, then click to place it. Drag instead of clicking to size it as you place it.</td></tr>
 <tr><td>Blur</td><td><kbd>U</kbd></td><td>Drag over what to hide. It turns the area into flat blocks.</td></tr>
+<tr><td>Spotlight</td><td><kbd>S</kbd></td><td>Drag over what to show. The rest of the picture is dimmed. See <a href="#spotlight">Spotlight</a>.</td></tr>
 <tr><td>Crop</td><td><kbd>C</kbd></td><td>Drag the region to keep, adjust it with the handles, then press <kbd>Enter</kbd>. <kbd>Esc</kbd> cancels.</td></tr>
 </tbody></table></div>
 <p>To fix a text, double-click it. Text uses Geist with a soft dark outline, so it reads on any background.</p>
+<h3 id="callouts">Callouts<a class="anchor" href="#callouts" aria-label="Link to Callouts">#</a></h3>
+<p>A callout is a note inside a shape, so it reads on top of a busy screenshot. Press <kbd>K</kbd>, drag out the shape and type: the cursor is already inside it. Click elsewhere, or press <kbd>Enter</kbd> or <kbd>Esc</kbd>, to finish. <kbd>Shift</kbd>+<kbd>Enter</kbd> starts a new line. Double-click a callout to change its words.</p>
+<p><figure class="shot"><img src="/img/docs/mark-up-a-screenshot-callout-1x.webp" srcset="/img/docs/mark-up-a-screenshot-callout-1x.webp 1x, /img/docs/mark-up-a-screenshot-callout.webp 2x" width="1056" height="594" alt="Four callouts on a mock capture: a box, a rounded box, an ellipse and a speech bubble whose tail points at a button" loading="lazy" decoding="async"><figcaption>The four callout shapes. The speech bubble's tail points where you drag it.</figcaption></figure></p>
+<p>The row under the tools picks the shape (<strong>Box</strong>, <strong>Rounded box</strong>, <strong>Ellipse</strong> or <strong>Speech bubble</strong>) and <strong>Filled</strong> or <strong>Outline</strong>. A filled callout takes the colour you chose and writes in black or white, whichever reads on it; an outline one leaves the picture showing and writes in the colour. A9 Snap remembers your last choice. The width buttons set the text size.</p>
+<p>The words wrap to the shape&#39;s width. When they need more room the shape grows downward, and when you resize the shape they wrap again, so nothing spills outside it.</p>
+<p>A speech bubble has one extra handle at the tip of its tail. Drag it to point at anything; the tail leaves the nearest side of the bubble. Moving the bubble keeps the tip where it was pointing. Pull the tip back inside the bubble and there is no tail.</p>
+<h3 id="words-in-a-box-or-an-ellipse">Words in a box or an ellipse<a class="anchor" href="#words-in-a-box-or-an-ellipse" aria-label="Link to Words in a box or an ellipse">#</a></h3>
+<p>Double-click inside a <strong>Box</strong> or <strong>Ellipse</strong> you already drew to type in it. The words wrap the same way, and the shape stays an outline. Delete all the words and it is a plain outline again.</p>
+<h3 id="line-and-pen">Line and Pen<a class="anchor" href="#line-and-pen" aria-label="Link to Line and Pen">#</a></h3>
+<p><strong>Line</strong> draws a straight line with no head, in the colour and width you picked. Hold <kbd>Shift</kbd> while you drag, or while you drag one of its ends, to keep it level, upright or at 45 degrees.</p>
+<p><strong>Pen</strong> draws freehand. Each press, drag and release is one stroke. A9 Snap smooths the small jitters of a mouse without moving the line from where you drew it. Choose <strong>Select</strong> to move a stroke, drag its corners to resize it, change its colour or width, or delete it.</p>
+<p><figure class="shot"><img src="/img/docs/mark-up-a-screenshot-pen-1x.webp" srcset="/img/docs/mark-up-a-screenshot-pen-1x.webp 1x, /img/docs/mark-up-a-screenshot-pen.webp 2x" width="1056" height="594" alt="A hand-drawn circle around a total and a straight line under a heading on a mock capture" loading="lazy" decoding="async"><figcaption>A pen stroke around one thing and a straight line under another.</figcaption></figure></p>
+<h3 id="spotlight">Spotlight<a class="anchor" href="#spotlight" aria-label="Link to Spotlight">#</a></h3>
+<p><strong>Spotlight</strong> draws the eye to one area without covering anything. Drag over what to show: everything else is dimmed, and what is inside stays exactly as it was.</p>
+<p><figure class="shot"><img src="/img/docs/mark-up-a-screenshot-spotlight-1x.webp" srcset="/img/docs/mark-up-a-screenshot-spotlight-1x.webp 1x, /img/docs/mark-up-a-screenshot-spotlight.webp 2x" width="1056" height="594" alt="A mock capture dimmed everywhere except a rounded area around one panel, with a step and a callout beside it at full brightness" loading="lazy" decoding="async"><figcaption>One spotlight with a note beside it. Notes stay bright.</figcaption></figure></p>
+<p>Choose <strong>Rectangle</strong>, <strong>Rounded corners</strong> or <strong>Ellipse</strong>, and how strong the dimming is: <strong>Light</strong>, <strong>Medium</strong> (the usual) or <strong>Strong</strong>. Draw as many spotlights as you like: they share one dimming, so it is never darker between two of them. Select one to move, resize or delete it; delete the last one and the dimming is gone.</p>
+<p>Arrows, steps, text, callouts and everything else you draw stay at full brightness above the dimming. Blurred and redacted areas stay hidden inside a spotlight and outside it. With a <a href="#backgrounds">background</a>, only the capture is dimmed, not the backdrop around it.</p>
 <h3 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to Steps">#</a></h3>
 <p>Steps are for showing someone how to do something. Click where step 1 goes, then step 2, and so on: the numbers count the steps in the order you placed them. The width sets the circle&#39;s size, and the number is black or white, whichever reads on the colour.</p>
 <p>Drag while you press to add a <strong>pointer tail</strong> that points at what the step is about. Select a step to move it, change its colour or width, or drag the end of its tail; drag the tail back onto the circle to remove it. <strong>Delete a step and the rest renumber</strong> (the step after 2 becomes 2), and undo and redo bring the old numbers back.</p>
@@ -155,13 +176,13 @@
       <p class="docs-help">Something missing or wrong? <a href="/docs/troubleshooting/#contact-a9-snap">Contact A9 Snap</a>.</p>
       <nav class="docs-steps" aria-label="Previous and next page"><a class="docs-step prev" href="/docs/strip/"><span class="docs-step-l">Previous</span><span>The recent captures strip</span></a><a class="docs-step next" href="/docs/saving-and-revert/"><span class="docs-step-l">Next</span><span>Saving, Save as new and Revert</span></a></nav>
     </article>
-    <nav class="docs-toc" aria-label="On this page"><h2 class="docs-toc-h">On this page</h2><ul><li class="d2"><a href="#open-a-capture-in-the-editor">Open a capture in the editor</a></li><li class="d2"><a href="#draw-something">Draw something</a></li><li class="d2"><a href="#the-tools">The tools</a></li><li class="d3"><a href="#steps">Steps</a></li><li class="d3"><a href="#stamps">Stamps</a></li><li class="d3"><a href="#drop-shadow">Drop shadow</a></li><li class="d3"><a href="#blur">Blur</a></li><li class="d3"><a href="#crop">Crop</a></li><li class="d2"><a href="#backgrounds">Backgrounds</a></li><li class="d3"><a href="#what-gets-saved">What gets saved</a></li><li class="d2"><a href="#redact">Redact</a></li><li class="d2"><a href="#share">Share</a></li><li class="d2"><a href="#copy-text">Copy text</a></li><li class="d2"><a href="#undo-redo-and-zoom">Undo, redo and zoom</a></li><li class="d2"><a href="#where-to-go-next">Where to go next</a></li></ul></nav>
+    <nav class="docs-toc" aria-label="On this page"><h2 class="docs-toc-h">On this page</h2><ul><li class="d2"><a href="#open-a-capture-in-the-editor">Open a capture in the editor</a></li><li class="d2"><a href="#draw-something">Draw something</a></li><li class="d2"><a href="#the-tools">The tools</a></li><li class="d3"><a href="#callouts">Callouts</a></li><li class="d3"><a href="#words-in-a-box-or-an-ellipse">Words in a box or an ellipse</a></li><li class="d3"><a href="#line-and-pen">Line and Pen</a></li><li class="d3"><a href="#spotlight">Spotlight</a></li><li class="d3"><a href="#steps">Steps</a></li><li class="d3"><a href="#stamps">Stamps</a></li><li class="d3"><a href="#drop-shadow">Drop shadow</a></li><li class="d3"><a href="#blur">Blur</a></li><li class="d3"><a href="#crop">Crop</a></li><li class="d2"><a href="#backgrounds">Backgrounds</a></li><li class="d3"><a href="#what-gets-saved">What gets saved</a></li><li class="d2"><a href="#redact">Redact</a></li><li class="d2"><a href="#share">Share</a></li><li class="d2"><a href="#copy-text">Copy text</a></li><li class="d2"><a href="#undo-redo-and-zoom">Undo, redo and zoom</a></li><li class="d2"><a href="#where-to-go-next">Where to go next</a></li></ul></nav>
   </main>
 </div>
 <footer>
   <div class="wrap">
     <span class="brand foot-brand" role="img" aria-label="A9 Snap"><svg class="mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect x=".5" y=".5" width="63" height="63" rx="15.5" fill="#17181B" stroke="#2A2C31"/><path d="M15 25V15h10M39 15h10v10M49 39v10H39M25 49H15V39" fill="none" stroke="#C8F31D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="6" fill="#E5484D"/></svg><svg class="a9" viewBox="0 0 68 64" aria-hidden="true"><path class="a" d="M0.03 54.91L13.43 8.62Q13.61 8 14.25 8L26.44 8Q27.08 8 27.26 8.62L30.35 19.29Q30.33 19.34 30.31 19.39Q27.97 25.93 30.1 32.54Q32.06 38.63 37.05 42.46L40.66 54.91Q40.75 55.25 40.58 55.56Q40.41 56 40.07 56Q39.96 56 39.84 56L28.87 56Q28.23 56 28.05 55.38L25.79 47.47L14.9 47.47L12.64 55.38Q12.46 56 11.82 56L0.85 56Q0.5 56 0.25 55.75Q0 55.5 0 55.15Q0 55.03 0.03 54.91ZM20.35 26.78L17.56 37.24L23.13 37.24Z"/><path fill="#E5484D" d="M65.87 34.57L55.18 55.53Q54.95 56 54.42 56L44.58 56Q44.23 56 43.98 55.75Q43.73 55.5 43.73 55.15Q43.73 54.94 43.82 54.76L49.03 44.54Q43.68 44.41 39.18 41.3Q34.08 37.77 32.19 31.87Q30.29 25.97 32.37 20.13Q34.46 14.29 39.66 10.93Q44.87 7.56 51.05 8Q57.22 8.55 61.83 12.71Q66.43 16.86 67.55 22.95Q68.68 29.05 65.87 34.57ZM56.89 26.27Q56.89 23.25 54.75 21.11Q52.61 18.96 49.58 18.96Q46.56 18.96 44.42 21.11Q42.27 23.25 42.27 26.27Q42.27 29.3 44.42 31.44Q46.56 33.58 49.58 33.58Q52.61 33.58 54.75 31.44Q56.89 29.3 56.89 26.27Z"/></svg><span class="snap">Snap</span><span class="by">An A9 Solutions product</span></span>
-    <div class="foot-links" role="navigation" aria-label="Footer"><a href="/docs/">Manual</a><a href="/docs/whats-new/">Changelog</a><a href="mailto:support@a9snap.com">support@a9snap.com</a><a class="ver" data-ver href="/docs/whats-new/">v0.23.0</a></div>
+    <div class="foot-links" role="navigation" aria-label="Footer"><a href="/docs/">Manual</a><a href="/docs/whats-new/">Changelog</a><a href="mailto:support@a9snap.com">support@a9snap.com</a><a class="ver" data-ver href="/docs/whats-new/">v0.24.0</a></div>
     <span class="mono">Point. Snap. Paste.</span>
   </div>
 </footer>

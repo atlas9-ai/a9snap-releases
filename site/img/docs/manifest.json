@@ -7,9 +7,21 @@
   "w": 1180,
   "h": 820
  },
+ "mark-up-a-screenshot-callout": {
+  "w": 1056,
+  "h": 594
+ },
  "mark-up-a-screenshot-editor": {
   "w": 1180,
   "h": 820
+ },
+ "mark-up-a-screenshot-pen": {
+  "w": 1056,
+  "h": 594
+ },
+ "mark-up-a-screenshot-spotlight": {
+  "w": 1056,
+  "h": 594
  },
  "pro-features-page": {
   "w": 728,

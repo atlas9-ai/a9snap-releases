@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>The recent captures strip · A9 Snap Dev manual</title>
+<meta name="description" content="One key shows your newest captures as thumbnails. Pick some and copy them, drag them into a chat, an upload box or a folder, or open one to draw on it.">
+<link rel="canonical" href="https://a9snap.com/dev/docs/strip/">
+<meta name="theme-color" content="#0B0C0E">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="A9 Snap">
+<meta property="og:title" content="The recent captures strip · A9 Snap Manual">
+<meta property="og:description" content="One key shows your newest captures as thumbnails. Pick some and copy them, drag them into a chat, an upload box or a folder, or open one to draw on it.">
+<meta property="og:url" content="https://a9snap.com/dev/docs/strip/">
+<meta property="og:image" content="https://a9snap.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/dev/css/chrome.css">
+<link rel="stylesheet" href="/dev/css/docs.css">
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+<p class="devnote" role="note" style="margin:0;padding:10px 16px;background:#17181B;border-bottom:1px solid #C8F31D;color:#C9CBD0;font:14px/1.5 Geist,system-ui,sans-serif;text-align:center"><strong style="color:#F4F2EE">Dev channel manual (version 0.27.1).</strong> It can describe features that the Stable and Microsoft Store versions don't have yet. <a href="/docs/" style="color:#C8F31D">Read the public manual</a>.</p>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="/" aria-label="A9 Snap home">
+        <svg class="mark" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect x=".5" y=".5" width="63" height="63" rx="15.5" fill="#17181B" stroke="#2A2C31"/><path d="M15 25V15h10M39 15h10v10M49 39v10H39M25 49H15V39" fill="none" stroke="#C8F31D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="6" fill="#E5484D"/></svg><svg class="a9" viewBox="0 0 68 64" aria-hidden="true"><path class="a" d="M0.03 54.91L13.43 8.62Q13.61 8 14.25 8L26.44 8Q27.08 8 27.26 8.62L30.35 19.29Q30.33 19.34 30.31 19.39Q27.97 25.93 30.1 32.54Q32.06 38.63 37.05 42.46L40.66 54.91Q40.75 55.25 40.58 55.56Q40.41 56 40.07 56Q39.96 56 39.84 56L28.87 56Q28.23 56 28.05 55.38L25.79 47.47L14.9 47.47L12.64 55.38Q12.46 56 11.82 56L0.85 56Q0.5 56 0.25 55.75Q0 55.5 0 55.15Q0 55.03 0.03 54.91ZM20.35 26.78L17.56 37.24L23.13 37.24Z"/><path fill="#E5484D" d="M65.87 34.57L55.18 55.53Q54.95 56 54.42 56L44.58 56Q44.23 56 43.98 55.75Q43.73 55.5 43.73 55.15Q43.73 54.94 43.82 54.76L49.03 44.54Q43.68 44.41 39.18 41.3Q34.08 37.77 32.19 31.87Q30.29 25.97 32.37 20.13Q34.46 14.29 39.66 10.93Q44.87 7.56 51.05 8Q57.22 8.55 61.83 12.71Q66.43 16.86 67.55 22.95Q68.68 29.05 65.87 34.57ZM56.89 26.27Q56.89 23.25 54.75 21.11Q52.61 18.96 49.58 18.96Q46.56 18.96 44.42 21.11Q42.27 23.25 42.27 26.27Q42.27 29.3 44.42 31.44Q46.56 33.58 49.58 33.58Q52.61 33.58 54.75 31.44Q56.89 29.3 56.89 26.27Z"/></svg><span class="snap">Snap</span>
+      </a>
+      <div class="links">
+        <a href="/#how">How it works</a>
+        <a href="/#recent">Recent</a>
+        <a href="/#editor">Editor</a>
+        <a href="/#pro">Pro</a>
+        <a href="/#faq">FAQ</a>
+        <a class="nav-manual" href="/dev/docs/" aria-current="page">Manual</a>
+        <a class="store-badge" data-store data-pl="nav" target="_blank" rel="noopener" href="https://apps.microsoft.com/detail/9PCRH2K2J7B5?mode=direct&amp;cid=direct"><img src="/dev/img/microsoft-store-badge-dark.svg" width="161" height="44" alt="Download from Microsoft Store"></a>
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="docs-shell wrap">
+  <aside class="docs-side">
+    <button class="docs-toggle" type="button" aria-expanded="false" aria-controls="docs-nav">Manual menu</button>
+    <div id="docs-nav" class="docs-nav-wrap">
+      <form class="docs-search" role="search" action="/dev/docs/" onsubmit="return false">
+        <label class="sr" for="docs-q">Search the manual</label>
+        <input id="docs-q" type="search" placeholder="Search the manual" autocomplete="off" spellcheck="false" aria-controls="docs-results" aria-describedby="docs-q-hint">
+        <span id="docs-q-hint" class="sr">Press the slash key to jump to search. Results appear below the box.</span>
+      </form>
+      <div id="docs-status" class="sr" role="status" aria-live="polite"></div>
+      <ul id="docs-results" class="docs-results" hidden></ul>
+      <nav class="docs-nav" aria-label="Manual">
+<div class="docs-group"><h2 class="docs-group-h">Start here</h2><ul><li><a href="/dev/docs/">Getting started</a></li><li><a href="/dev/docs/install/">Install A9 Snap</a></li><li><a href="/dev/docs/whats-new/">What's new</a></li></ul></div>
+<div class="docs-group"><h2 class="docs-group-h">Capture</h2><ul><li><a href="/dev/docs/take-a-screenshot/">Take a screenshot</a></li><li><a href="/dev/docs/where-screenshots-go/">Where screenshots go</a></li><li><a href="/dev/docs/secure-capture/">Secure capture</a></li><li><a href="/dev/docs/record-video/">Record video and GIF</a></li><li><a href="/dev/docs/scrolling-capture/">Scrolling capture</a></li><li><a href="/dev/docs/share/">Share to your apps</a></li><li><a href="/dev/docs/viewer/">A9 View</a></li></ul></div>
+<div class="docs-group"><h2 class="docs-group-h">Recent captures</h2><ul><li><a href="/dev/docs/strip/" aria-current="page">The recent captures strip</a></li></ul></div>
+<div class="docs-group"><h2 class="docs-group-h">Editor</h2><ul><li><a href="/dev/docs/mark-up-a-screenshot/">Mark up a screenshot</a></li><li><a href="/dev/docs/saving-and-revert/">Saving, Save as new and Revert</a></li><li><a href="/dev/docs/auto-redact/">Auto-redact</a></li></ul></div>
+<div class="docs-group"><h2 class="docs-group-h">Settings</h2><ul><li><a href="/dev/docs/home-window/">The Home window</a></li><li><a href="/dev/docs/settings/">Settings sections</a></li><li><a href="/dev/docs/start-at-login/">Start at login</a></li><li><a href="/dev/docs/pro/">Pro features</a></li></ul></div>
+<div class="docs-group"><h2 class="docs-group-h">Reference</h2><ul><li><a href="/dev/docs/keyboard-shortcuts/">Keyboard shortcuts</a></li><li><a href="/dev/docs/troubleshooting/">If something goes wrong</a></li><li><a href="/dev/docs/privacy/">Privacy</a></li><li><a href="/dev/docs/updates-and-channels/">Updates and channels</a></li></ul></div>
+      </nav>
+    </div>
+  </aside>
+  <main id="main" class="docs-main">
+    <article class="docs-article">
+      <p class="docs-crumb"><a href="/dev/docs/">Manual</a> · Recent captures</p>
+      <h1>The recent captures strip</h1>
+      <p class="docs-lead">One key shows your newest captures as thumbnails. Pick some and copy them, drag them into a chat, an upload box or a folder, or open one to draw on it.</p>
+      <p class="docs-updated">Last updated for A9 Snap 0.23.0</p>
+      <p>The strip is for the moment after you have taken a few screenshots and want to send some of them. It shows your newest captures, newest first, taken from the screenshots folder.</p>
+<p><figure class="shot"><img src="/dev/img/docs/strip-selected-1x.webp" srcset="/dev/img/docs/strip-selected-1x.webp 1x, /dev/img/docs/strip-selected.webp 2x" width="1188" height="470" alt="The recent captures strip with three of the captures selected" loading="lazy" decoding="async"><figcaption>The strip with three captures picked. The Copy button says what one click will copy.</figcaption></figure></p>
+<h2 id="open-the-strip">Open the strip<a class="anchor" href="#open-the-strip" aria-label="Link to Open the strip">#</a></h2>
+<p>Do any one of these:</p>
+<ul>
+<li>Press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>.</li>
+<li>Choose <strong>Recent captures</strong> from the tray menu.</li>
+<li>Click <strong>Recent captures</strong> or <strong>Open the strip</strong> on the Home window.</li>
+<li>Click the note that appears after a capture. The strip opens with that capture already selected.</li>
+</ul>
+<p>The strip appears near the bottom of the monitor your pointer is on. It opens at once with placeholders, and the thumbnails fill in a moment later. Thumbnails are kept in memory only and never written to disk.</p>
+<p>To change the hotkey, see <a href="/dev/docs/settings/#shortcuts">Shortcuts</a>.</p>
+<h2 id="pick-captures-and-copy-them">Pick captures and copy them<a class="anchor" href="#pick-captures-and-copy-them" aria-label="Link to Pick captures and copy them">#</a></h2>
+<ol>
+<li>Select a capture. Click it, or press its number, 1 to 9. Click again to unselect. You can pick as many as you like.</li>
+<li>Press <kbd>Enter</kbd> or <kbd>Ctrl</kbd>+<kbd>C</kbd>, or click the Volt <strong>Copy to clipboard</strong> button at the top. The button says what a click will copy, such as <strong>Copy 3 to clipboard</strong>, and reads <strong>Select captures to copy</strong> until you pick something.</li>
+<li>Paste with <kbd>Ctrl</kbd>+<kbd>V</kbd> where you want them.</li>
+</ol>
+<p>What lands on the clipboard depends on how many you picked:</p>
+<ul>
+<li><strong>One capture</strong> goes as the picture plus its file, so it pastes into an image box or an attachment box.</li>
+<li><strong>Several captures</strong> go as files, oldest first, so they paste in the order you took them.</li>
+<li><strong>Nothing selected:</strong> <kbd>Enter</kbd> copies the capture that has the focus ring.</li>
+</ul>
+<p>A note says <strong>Copied 4 captures</strong> and the strip closes.</p>
+<p>To move around with the keyboard, use the arrow keys, <kbd>Home</kbd> and <kbd>End</kbd>. <kbd>Space</kbd> picks or unpicks the focused capture, and <kbd>Ctrl</kbd>+<kbd>A</kbd> picks all of them.</p>
+<h2 id="search-your-captures">Search your captures<a class="anchor" href="#search-your-captures" aria-label="Link to Search your captures">#</a></h2>
+<p>The strip shows your 12 newest, but the search looks through <strong>every</strong> capture in the folder.</p>
+<ul>
+<li>Click the <strong>Search captures</strong> box at the top, or press <kbd>Ctrl</kbd>+<kbd>F</kbd> or <kbd>/</kbd>. The box does not take the keyboard when the strip opens, so <kbd>E</kbd>, <kbd>Enter</kbd>, <kbd>Delete</kbd> and the arrow keys keep working on the cards until you ask for it.</li>
+<li>Type part of a file name, such as <code>07</code> or <code>SNAP-01</code>, <strong>or the app or the window title the picture came from</strong>, such as <code>chrome</code> or <code>quarterly budget</code>. It ignores capital letters. The strip lists every capture that matches, newest first, and says how many (<strong>48 captures</strong>). See <a href="#search-by-app-and-window-title">Search by app and window title</a>.</li>
+<li>The chips under the box narrow the list further: <strong>Today</strong>, <strong>This week</strong> (today and the six days before, by the time each file was last saved), <strong>Edited</strong> (captures you marked up in the editor, the ones with the Volt dot) and up to four <strong>app chips</strong>. Click a chip to turn it on, and again to turn it off. A chip that is on is Volt. Chips and text work together: both must match.</li>
+<li><kbd>Down</kbd>, <kbd>Tab</kbd> or <kbd>Enter</kbd> in the box moves to the first result. <kbd>Esc</kbd> in the box clears the text first; press <kbd>Esc</kbd> again to close the strip.</li>
+<li>With <a href="/dev/docs/pro/">A9 Snap Pro</a>, the box also searches <strong>the words inside the pictures</strong>. See <a href="#search-inside-screenshots-pro">Search inside screenshots</a>.</li>
+<li>When nothing matches, the strip says <strong>No captures match</strong> with a <strong>Clear</strong> link that turns the search off. Without Pro, a search that finds nothing also says <strong>Search the words inside screenshots with Pro</strong>; click it to see what Pro adds.</li>
+</ul>
+<p>Picking, copying, dragging, editing and deleting work the same on the results. The search starts empty each time you open the strip.</p>
+<h2 id="search-by-app-and-window-title">Search by app and window title<a class="anchor" href="#search-by-app-and-window-title" aria-label="Link to Search by app and window title">#</a></h2>
+<p>Every file is named <code>SNAP-0042.png</code>, so A9 Snap also notes <strong>which app and window each new capture came from</strong> and lets you search by that.</p>
+<ul>
+<li>A click on a window notes that window. A dragged region notes the topmost window under the middle of the region. The whole screen (<kbd>F</kbd>, or a click on the desktop) notes the window you were working in.</li>
+<li>The app is its friendly name, such as <strong>Google Chrome</strong> or <strong>Outlook</strong>; the title is the window&#39;s title.</li>
+<li>After <strong>Today</strong>, <strong>This week</strong> and <strong>Edited</strong>, up to four <strong>app chips</strong> show the apps you capture most. They say <strong>Chrome</strong> and <strong>Outlook</strong>, not <strong>Google Chrome</strong> and <strong>Microsoft Outlook</strong>. They work like the other chips and are hidden until at least one capture has an app.</li>
+<li>Point at a capture to see <strong>App · title</strong> in its tooltip.</li>
+<li>Captures from before 0.5.2 have no app. They are still found by file name, date and <strong>Edited</strong>.</li>
+</ul>
+<p>The notes are kept in <code>.a9snap\captures.json</code>, the hidden folder inside your screenshots folder, next to the originals of edited captures. <strong>Window titles can contain an email subject or a document&#39;s name.</strong> They stay on this PC, are never sent anywhere and never go into the log. To stop noting them, turn off <strong>Remember which app each capture came from</strong> in <a href="/dev/docs/settings/#saving">Saving</a>; the <strong>Clear</strong> button beside it deletes what is already noted. See <a href="/dev/docs/privacy/">Privacy</a>.</p>
+<h2 id="copy-redacted-pro">Copy redacted (Pro)<a class="anchor" href="#copy-redacted-pro" aria-label="Link to Copy redacted (Pro)">#</a></h2>
+<p>Right-click a capture and choose <strong>Copy redacted</strong> to put a copy on the clipboard with its email addresses, phone numbers, card numbers and your own patterns and words blurred. The file itself is not changed. See <a href="/dev/docs/auto-redact/">Auto-redact</a>.</p>
+<h2 id="search-inside-screenshots-pro">Search inside screenshots (Pro)<a class="anchor" href="#search-inside-screenshots-pro" aria-label="Link to Search inside screenshots (Pro)">#</a></h2>
+<p>You remember what was <em>in</em> the picture: an error message, an order number, a name. With Pro, type those words in the strip&#39;s search box and the strip finds the capture.</p>
+<ul>
+<li><strong>How:</strong> press <kbd>Ctrl</kbd>+<kbd>F</kbd> or <kbd>/</kbd> and type. The search matches the file name, the app, the window title <strong>and the text inside the picture</strong>, ignoring capital letters. <code>order 4417</code> finds a capture that shows &quot;Order 4417&quot; anywhere on it.</li>
+<li><strong>What you see:</strong> a capture that matched because of the words in its picture shows a one-line <strong>snippet</strong> under its name, with the words you typed in Volt, such as <code>…payment for Order 4417 failed…</code>. The same line is in the card&#39;s tooltip. A capture that matched by its file name, app or title shows no snippet.</li>
+<li><strong>How A9 Snap reads them:</strong> right after each capture is saved, a background worker reads its text with the same on-device Windows text recognition that <strong>Alt+X</strong> and <strong>Copy text</strong> use. It runs at low priority and never delays a capture or the strip. Captures from before Pro was on are read gradually, newest first, a few every minute (faster when you have left the PC alone), until the folder is covered. A capture you edit is read again after you save it. A capture you delete leaves the index, and <strong>Undo</strong> reads it again.</li>
+<li><strong>Settings:</strong> <strong>Search inside screenshots</strong> in <a href="/dev/docs/settings/#saving">Saving</a> is on by default with Pro. A line under it says how far the reading is, <strong>Read 412 of 1,280 captures</strong>, then <strong>All captures read</strong>. <strong>Clear text index</strong> deletes everything read so far (it asks first; reading starts again, newest first, unless the setting is off). Turning the setting off stops reading and deletes the index.</li>
+<li><strong>Languages:</strong> the words are read in the languages Windows has text recognition for on your PC. If a language is missing, add it in Windows Settings under Time &amp; language.</li>
+<li><strong>Without Pro:</strong> the search matches only the file name, app and window title, and nothing is read.</li>
+</ul>
+<h3 id="where-the-words-are-kept">Where the words are kept<a class="anchor" href="#where-the-words-are-kept" aria-label="Link to Where the words are kept">#</a></h3>
+<p>In <code>.a9snap\text.json</code>, in the hidden folder inside your screenshots folder, next to the edit originals and <code>captures.json</code>. The index holds <strong>text from your screenshots</strong>, so treat it like them: it stays on this PC, is never sent anywhere and is never written to the log. Delete <code>.a9snap</code> before you share the whole folder, or press <strong>Clear text index</strong>. <strong><a href="/dev/docs/secure-capture/">Secure captures</a> are never read or indexed</strong>: they are not in your screenshots folder and the reading never looks in the secure folder. See <a href="/dev/docs/privacy/">Privacy</a>.</p>
+<h2 id="scroll-to-the-rest">Scroll to the rest<a class="anchor" href="#scroll-to-the-rest" aria-label="Link to Scroll to the rest">#</a></h2>
+<p>The strip keeps its rows the same height and <strong>scrolls</strong>. With a search or a chip on, every match is reachable: use the mouse wheel, the arrow keys past the last row, or <kbd>PageUp</kbd> and <kbd>PageDown</kbd>. The line under the chips says <strong>48 captures</strong> when you can scroll to all of them, and <strong>Showing 12 of 48</strong> when the strip is only showing your newest. Thumbnails load as the captures scroll into view.</p>
+<h2 id="edit-a-capture">Edit a capture<a class="anchor" href="#edit-a-capture" aria-label="Link to Edit a capture">#</a></h2>
+<p>Press <kbd>H</kbd> to <a href="/dev/docs/share/">share</a> the picked captures (Pro). Press <kbd>E</kbd> to open the picked capture in the <a href="/dev/docs/mark-up-a-screenshot/">editor</a>. If you picked none or several, <kbd>E</kbd> opens the one with the focus ring. Double-clicking a capture does the same. A small Volt dot next to a name means the capture has been edited and its original is kept.</p>
+<h2 id="recordings-and-gifs">Recordings and GIFs<a class="anchor" href="#recordings-and-gifs" aria-label="Link to Recordings and GIFs">#</a></h2>
+<p>A recording (<code>.mp4</code>) or a GIF made from one is in the strip like a picture, in the same numbering. Its card shows the first frame, a play badge and its length. <kbd>Enter</kbd> or a double-click plays it in <a href="/dev/docs/viewer/">A9 View</a> (or, with <strong>Open my recordings in A9 View</strong> off in Settings, your default player); <kbd>Ctrl</kbd>+<kbd>C</kbd> copies the file, and dragging it out, <kbd>Delete</kbd> and <strong>Undo</strong> work as for a picture. Search finds it by its name and by the app and window title noted when it started. <kbd>E</kbd> and the editor do not open recordings, and <strong>Copy text</strong> and <strong>Copy redacted</strong> work on pictures only. See <a href="/dev/docs/record-video/">Record video and GIF</a>.</p>
+<h2 id="the-right-click-menu">The right-click menu<a class="anchor" href="#the-right-click-menu" aria-label="Link to The right-click menu">#</a></h2>
+<p>Right-click a capture for:</p>
+<ul>
+<li><strong>Edit</strong> opens it in the editor. (A recording&#39;s menu has <strong>Open</strong>, <strong>Share…</strong>, <strong>Save as GIF</strong> for a recording up to 30 seconds, <strong>Show in folder</strong>, <strong>Copy path</strong> and <strong>Delete</strong>; a GIF&#39;s has the same without <strong>Save as GIF</strong>.)</li>
+<li><strong>Share…</strong> (Pro) opens the Windows Share sheet on the capture, or on the whole selection when the capture is part of one. <kbd>H</kbd> does the same for the picked captures or the focused one. See <a href="/dev/docs/share/">Share to your apps</a>.</li>
+<li><strong>Copy text</strong> recognizes the text in the picture with Windows&#39; built-in OCR and puts it on the clipboard as plain text. It changes no file. A9 Snap says <strong>Text copied</strong>, or <strong>No text found</strong> if there was nothing to read.</li>
+<li><strong>Open</strong> opens the file in your default picture app.</li>
+<li><strong>Show in folder</strong> opens Explorer with the file selected.</li>
+<li><strong>Copy path</strong> puts the file&#39;s full path on the clipboard.</li>
+<li><strong>Delete</strong> moves the file to the Recycle Bin. If the capture is part of a larger selection, the whole selection goes.</li>
+</ul>
+<h2 id="delete-a-screenshot">Delete a screenshot<a class="anchor" href="#delete-a-screenshot" aria-label="Link to Delete a screenshot">#</a></h2>
+<p>Three ways, all the same:</p>
+<ul>
+<li>Point at a capture and click the small red <strong>trash can</strong> that appears in its top-right corner.</li>
+<li>Pick one or more captures and press <kbd>Delete</kbd>. With nothing picked, <kbd>Delete</kbd> removes the capture with the focus ring.</li>
+<li>Choose <strong>Delete</strong> in the right-click menu.</li>
+</ul>
+<p>The captures go to the Recycle Bin, not away for good, and so does the hidden original the editor kept for an edited one. The strip stays open and fills the space with the next capture. A note says <strong>Deleted SNAP-0042.png</strong>, or <strong>Deleted 3 screenshots</strong>, with an <strong>Undo</strong> button for 6 seconds. Undo puts the files back under the same names, exactly as they were. After that you can still restore them from the Recycle Bin.</p>
+<p>A deleted capture keeps its number while A9 Snap is running, so the next capture is never given the number of the one you just threw away. If Windows can&#39;t move a file, because another app has it open, the capture stays and the note says why.</p>
+<h2 id="drag-captures-out">Drag captures out<a class="anchor" href="#drag-captures-out" aria-label="Link to Drag captures out">#</a></h2>
+<p>Press on a capture and drag it out of the strip, onto a chat, an email, an upload box or a folder. What you drop is the saved file itself, under its own name, such as <code>SNAP-0042.png</code>. Dragging works where a paste often doesn&#39;t: a recording or a GIF into a chat, several captures at once, or an upload box or a folder that only takes files. It is free, for recordings too.</p>
+<ul>
+<li><strong>It is always a copy.</strong> The original stays in your screenshots folder and in the strip. Nothing you drop it on can move or delete it through the drag.</li>
+<li><strong>Several at once:</strong> click the captures you want, then drag any one of them. All of them go, in the order the strip shows them (newest first). A badge under the pointer says how many.</li>
+<li><strong>Just one, while others are picked:</strong> drag a capture that isn&#39;t picked. Only that one goes, and your picks stay as they were.</li>
+<li><strong>A click is still a click.</strong> A drag starts only when the pointer moves while the button is down, as it does for files in File Explorer.</li>
+<li>While you drag, the strip stays where it is. After a drop it closes, as it does after <strong>Copy</strong>. Press <kbd>Esc</kbd>, or let go over the strip, to cancel; the strip stays open.</li>
+<li><strong>A file that was deleted or moved outside A9 Snap</strong> is left out. Its card says <strong>No preview</strong>.</li>
+<li><strong>Secure captures</strong> are never in the strip, so they can&#39;t be dragged out of it, and A9 Snap never makes an unlocked copy of one to drag. See <a href="/dev/docs/secure-capture/">Secure capture</a>.</li>
+</ul>
+<p><strong>Dropping onto an app that runs as administrator doesn&#39;t work.</strong> Windows doesn&#39;t allow a drag from an ordinary app onto one running as administrator: the pointer shows that it can&#39;t be dropped. Use <strong>Copy</strong> and paste, or run that app normally.</p>
+<h2 id="close-the-strip">Close the strip<a class="anchor" href="#close-the-strip" aria-label="Link to Close the strip">#</a></h2>
+<p>Press <kbd>Esc</kbd> (twice if the search box has text in it), click anywhere outside it, or press the hotkey again. Closing never touches your clipboard.</p>
+<h2 id="how-many-captures-it-shows-and-how-many-to-a-row">How many captures it shows, and how many to a row<a class="anchor" href="#how-many-captures-it-shows-and-how-many-to-a-row" aria-label="Link to How many captures it shows, and how many to a row">#</a></h2>
+<p>The strip shows 12 captures by default, and the <a href="#search-your-captures">search</a> reaches the rest. <strong>Captures in the strip</strong> in <a href="/dev/docs/settings/#strip-and-editor">Strip and editor</a> can be 6, 9, 12, 18 or 24, and <strong>Per row</strong> can be 4, 6, 8 or 12. The default is 12 captures, 6 to a row: two rows of six. The strip is centred on the monitor your pointer is on and never wider than its work area: if a row doesn&#39;t fit, it holds fewer, and if the rows don&#39;t fit the height, you scroll. The strip lists only files named like your prefix, such as <code>SNAP-0042.png</code>. See <a href="/dev/docs/where-screenshots-go/#file-names-and-numbering">Where screenshots go</a>.</p>
+<h2 id="where-to-go-next">Where to go next<a class="anchor" href="#where-to-go-next" aria-label="Link to Where to go next">#</a></h2>
+<ul>
+<li><a href="/dev/docs/mark-up-a-screenshot/">Mark up a screenshot</a></li>
+<li><a href="/dev/docs/keyboard-shortcuts/">Keyboard shortcuts</a></li>
+<li><a href="/dev/docs/settings/">Settings sections</a></li>
+</ul>
+
+      <p class="docs-help">Something missing or wrong? <a href="/dev/docs/troubleshooting/#contact-a9-snap">Contact A9 Snap</a>.</p>
+      <nav class="docs-steps" aria-label="Previous and next page"><a class="docs-step prev" href="/dev/docs/where-screenshots-go/"><span class="docs-step-l">Previous</span><span>Where screenshots go</span></a><a class="docs-step next" href="/dev/docs/mark-up-a-screenshot/"><span class="docs-step-l">Next</span><span>Mark up a screenshot</span></a></nav>
+    </article>
+    <nav class="docs-toc" aria-label="On this page"><h2 class="docs-toc-h">On this page</h2><ul><li class="d2"><a href="#open-the-strip">Open the strip</a></li><li class="d2"><a href="#pick-captures-and-copy-them">Pick captures and copy them</a></li><li class="d2"><a href="#search-your-captures">Search your captures</a></li><li class="d2"><a href="#search-by-app-and-window-title">Search by app and window title</a></li><li class="d2"><a href="#copy-redacted-pro">Copy redacted (Pro)</a></li><li class="d2"><a href="#search-inside-screenshots-pro">Search inside screenshots (Pro)</a></li><li class="d3"><a href="#where-the-words-are-kept">Where the words are kept</a></li><li class="d2"><a href="#scroll-to-the-rest">Scroll to the rest</a></li><li class="d2"><a href="#edit-a-capture">Edit a capture</a></li><li class="d2"><a href="#recordings-and-gifs">Recordings and GIFs</a></li><li class="d2"><a href="#the-right-click-menu">The right-click menu</a></li><li class="d2"><a href="#delete-a-screenshot">Delete a screenshot</a></li><li class="d2"><a href="#drag-captures-out">Drag captures out</a></li><li class="d2"><a href="#close-the-strip">Close the strip</a></li><li class="d2"><a href="#how-many-captures-it-shows-and-how-many-to-a-row">How many captures it shows, and how many to a row</a></li><li class="d2"><a href="#where-to-go-next">Where to go next</a></li></ul></nav>
+  </main>
+</div>
+<footer>
+  <div class="wrap">
+    <span class="brand foot-brand" role="img" aria-label="A9 Snap"><svg class="mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect x=".5" y=".5" width="63" height="63" rx="15.5" fill="#17181B" stroke="#2A2C31"/><path d="M15 25V15h10M39 15h10v10M49 39v10H39M25 49H15V39" fill="none" stroke="#C8F31D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="6" fill="#E5484D"/></svg><svg class="a9" viewBox="0 0 68 64" aria-hidden="true"><path class="a" d="M0.03 54.91L13.43 8.62Q13.61 8 14.25 8L26.44 8Q27.08 8 27.26 8.62L30.35 19.29Q30.33 19.34 30.31 19.39Q27.97 25.93 30.1 32.54Q32.06 38.63 37.05 42.46L40.66 54.91Q40.75 55.25 40.58 55.56Q40.41 56 40.07 56Q39.96 56 39.84 56L28.87 56Q28.23 56 28.05 55.38L25.79 47.47L14.9 47.47L12.64 55.38Q12.46 56 11.82 56L0.85 56Q0.5 56 0.25 55.75Q0 55.5 0 55.15Q0 55.03 0.03 54.91ZM20.35 26.78L17.56 37.24L23.13 37.24Z"/><path fill="#E5484D" d="M65.87 34.57L55.18 55.53Q54.95 56 54.42 56L44.58 56Q44.23 56 43.98 55.75Q43.73 55.5 43.73 55.15Q43.73 54.94 43.82 54.76L49.03 44.54Q43.68 44.41 39.18 41.3Q34.08 37.77 32.19 31.87Q30.29 25.97 32.37 20.13Q34.46 14.29 39.66 10.93Q44.87 7.56 51.05 8Q57.22 8.55 61.83 12.71Q66.43 16.86 67.55 22.95Q68.68 29.05 65.87 34.57ZM56.89 26.27Q56.89 23.25 54.75 21.11Q52.61 18.96 49.58 18.96Q46.56 18.96 44.42 21.11Q42.27 23.25 42.27 26.27Q42.27 29.3 44.42 31.44Q46.56 33.58 49.58 33.58Q52.61 33.58 54.75 31.44Q56.89 29.3 56.89 26.27Z"/></svg><span class="snap">Snap</span><span class="by">An A9 Solutions product</span></span>
+    <div class="foot-links" role="navigation" aria-label="Footer"><a href="/dev/docs/">Manual</a><a href="/dev/docs/whats-new/">Changelog</a><a href="mailto:support@a9snap.com">support@a9snap.com</a><a class="ver" data-ver href="/dev/docs/whats-new/">v0.27.1</a></div>
+    <span class="mono">Point. Snap. Paste.</span>
+  </div>
+</footer>
+<script type="module" src="/dev/js/docs.js"></script>
+<script src="/dev/download.js" defer></script>
+</body>
+</html>

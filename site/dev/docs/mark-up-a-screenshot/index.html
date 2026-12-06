@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Mark up a screenshot · A9 Snap Dev manual</title>
+<meta name="description" content="Open a capture in the editor and add an arrow, a line, a callout, some text, numbered steps, a highlight, a spotlight, a magnified detail or a blur, then send it.">
+<link rel="canonical" href="https://a9snap.com/dev/docs/mark-up-a-screenshot/">
+<meta name="theme-color" content="#0B0C0E">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="A9 Snap">
+<meta property="og:title" content="Mark up a screenshot · A9 Snap Manual">
+<meta property="og:description" content="Open a capture in the editor and add an arrow, a line, a callout, some text, numbered steps, a highlight, a spotlight, a magnified detail or a blur, then send it.">
+<meta property="og:url" content="https://a9snap.com/dev/docs/mark-up-a-screenshot/">
+<meta property="og:image" content="https://a9snap.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/dev/css/chrome.css">
+<link rel="stylesheet" href="/dev/css/docs.css">
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+<p class="devnote" role="note" style="margin:0;padding:10px 16px;background:#17181B;border-bottom:1px solid #C8F31D;color:#C9CBD0;font:14px/1.5 Geist,system-ui,sans-serif;text-align:center"><strong style="color:#F4F2EE">Dev channel manual (version 0.27.1).</strong> It can describe features that the Stable and Microsoft Store versions don't have yet. <a href="/docs/" style="color:#C8F31D">Read the public manual</a>.</p>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="/" aria-label="A9 Snap home">
+        <svg class="mark" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect x=".5" y=".5" width="63" height="63" rx="15.5" fill="#17181B" stroke="#2A2C31"/><path d="M15 25V15h10M39 15h10v10M49 39v10H39M25 49H15V39" fill="none" stroke="#C8F31D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="6" fill="#E5484D"/></svg><svg class="a9" viewBox="0 0 68 64" aria-hidden="true"><path class="a" d="M0.03 54.91L13.43 8.62Q13.61 8 14.25 8L26.44 8Q27.08 8 27.26 8.62L30.35 19.29Q30.33 19.34 30.31 19.39Q27.97 25.93 30.1 32.54Q32.06 38.63 37.05 42.46L40.66 54.91Q40.75 55.25 40.58 55.56Q40.41 56 40.07 56Q39.96 56 39.84 56L28.87 56Q28.23 56 28.05 55.38L25.79 47.47L14.9 47.47L12.64 55.38Q12.46 56 11.82 56L0.85 56Q0.5 56 0.25 55.75Q0 55.5 0 55.15Q0 55.03 0.03 54.91ZM20.35 26.78L17.56 37.24L23.13 37.24Z"/><path fill="#E5484D" d="M65.87 34.57L55.18 55.53Q54.95 56 54.42 56L44.58 56Q44.23 56 43.98 55.75Q43.73 55.5 43.73 55.15Q43.73 54.94 43.82 54.76L49.03 44.54Q43.68 44.41 39.18 41.3Q34.08 37.77 32.19 31.87Q30.29 25.97 32.37 20.13Q34.46 14.29 39.66 10.93Q44.87 7.56 51.05 8Q57.22 8.55 61.83 12.71Q66.43 16.86 67.55 22.95Q68.68 29.05 65.87 34.57ZM56.89 26.27Q56.89 23.25 54.75 21.11Q52.61 18.96 49.58 18.96Q46.56 18.96 44.42 21.11Q42.27 23.25 42.27 26.27Q42.27 29.3 44.42 31.44Q46.56 33.58 49.58 33.58Q52.61 33.58 54.75 31.44Q56.89 29.3 56.89 26.27Z"/></svg><span class="snap">Snap</span>
+      </a>
+      <div class="links">
+        <a href="/#how">How it works</a>
+        <a href="/#recent">Recent</a>
+        <a href="/#editor">Editor</a>
+        <a href="/#pro">Pro</a>
+        <a href="/#faq">FAQ</a>
+        <a class="nav-manual" href="/dev/docs/" aria-current="page">Manual</a>
+        <a class="store-badge" data-store data-pl="nav" target="_blank" rel="noopener" href="https://apps.microsoft.com/detail/9PCRH2K2J7B5?mode=direct&amp;cid=direct"><img src="/dev/img/microsoft-store-badge-dark.svg" width="161" height="44" alt="Download from Microsoft Store"></a>
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="docs-shell wrap">
+  <aside class="docs-side">
+    <button class="docs-toggle" type="button" aria-expanded="false" aria-controls="docs-nav">Manual menu</button>
+    <div id="docs-nav" class="docs-nav-wrap">
+      <form class="docs-search" role="search" action="/dev/docs/" onsubmit="return false">
+        <label class="sr" for="docs-q">Search the manual</label>
+        <input id="docs-q" type="search" placeholder="Search the manual" autocomplete="off" spellcheck="false" aria-controls="docs-results" aria-describedby="docs-q-hint">
+        <span id="docs-q-hint" class="sr">Press the slash key to jump to search. Results appear below the box.</span>
+      </form>
+      <div id="docs-status" class="sr" role="status" aria-live="polite"></div>
+      <ul id="docs-results" class="docs-results" hidden></ul>
+      <nav class="docs-nav" aria-label="Manual">
+<div class="docs-group"><h2 class="docs-group-h">Start here</h2><ul><li><a href="/dev/docs/">Getting started</a></li><li><a href="/dev/docs/install/">Install A9 Snap</a></li><li><a href="/dev/docs/whats-new/">What's new</a></li></ul></div>
+<div class="docs-group"><h2 class="docs-group-h">Capture</h2><ul><li><a href="/dev/docs/take-a-screenshot/">Take a screenshot</a></li><li><a href="/dev/docs/where-screenshots-go/">Where screenshots go</a></li><li><a href="/dev/docs/secure-capture/">Secure capture</a></li><li><a href="/dev/docs/record-video/">Record video and GIF</a></li><li><a href="/dev/docs/scrolling-capture/">Scrolling capture</a></li><li><a href="/dev/docs/share/">Share to your apps</a></li><li><a href="/dev/docs/viewer/">A9 View</a></li></ul></div>
+<div class="docs-group"><h2 class="docs-group-h">Recent captures</h2><ul><li><a href="/dev/docs/strip/">The recent captures strip</a></li></ul></div>
+<div class="docs-group"><h2 class="docs-group-h">Editor</h2><ul><li><a href="/dev/docs/mark-up-a-screenshot/" aria-current="page">Mark up a screenshot</a></li><li><a href="/dev/docs/saving-and-revert/">Saving, Save as new and Revert</a></li><li><a href="/dev/docs/auto-redact/">Auto-redact</a></li></ul></div>
+<div class="docs-group"><h2 class="docs-group-h">Settings</h2><ul><li><a href="/dev/docs/home-window/">The Home window</a></li><li><a href="/dev/docs/settings/">Settings sections</a></li><li><a href="/dev/docs/start-at-login/">Start at login</a></li><li><a href="/dev/docs/pro/">Pro features</a></li></ul></div>
+<div class="docs-group"><h2 class="docs-group-h">Reference</h2><ul><li><a href="/dev/docs/keyboard-shortcuts/">Keyboard shortcuts</a></li><li><a href="/dev/docs/troubleshooting/">If something goes wrong</a></li><li><a href="/dev/docs/privacy/">Privacy</a></li><li><a href="/dev/docs/updates-and-channels/">Updates and channels</a></li></ul></div>
+      </nav>
+    </div>
+  </aside>
+  <main id="main" class="docs-main">
+    <article class="docs-article">
+      <p class="docs-crumb"><a href="/dev/docs/">Manual</a> · Editor</p>
+      <h1>Mark up a screenshot</h1>
+      <p class="docs-lead">Open a capture in the editor and add an arrow, a line, a callout, some text, numbered steps, a highlight, a spotlight, a magnified detail or a blur, then send it.</p>
+      <p class="docs-updated">Last updated for A9 Snap 0.26.0</p>
+      <p>The editor is deliberately small: a row of tools and a few options, so marking up a screenshot takes a few seconds. Everything you draw stays editable until you save.</p>
+<p><figure class="shot"><img src="/dev/img/docs/mark-up-a-screenshot-editor-1x.webp" srcset="/dev/img/docs/mark-up-a-screenshot-editor-1x.webp 1x, /dev/img/docs/mark-up-a-screenshot-editor.webp 2x" width="1180" height="820" alt="The editor with a box around a button, an arrow pointing at it and a short label" loading="lazy" decoding="async"><figcaption>The editor on a mock capture: a box, an arrow and a text label, with the toolbar above.</figcaption></figure></p>
+<h2 id="open-a-capture-in-the-editor">Open a capture in the editor<a class="anchor" href="#open-a-capture-in-the-editor" aria-label="Link to Open a capture in the editor">#</a></h2>
+<p>Pick whichever is closest:</p>
+<ul>
+<li>In the <a href="/dev/docs/strip/">strip</a>, select a capture and press <kbd>E</kbd>, double-click it, or right-click it and choose <strong>Edit</strong>.</li>
+<li>Click <strong>Edit</strong> on the note that appears after a capture.</li>
+<li>On the Home window, click one of the six captures, or click <strong>Editor</strong> to open the newest capture.</li>
+<li>Turn on <strong>Open the editor after every capture</strong> in <a href="/dev/docs/settings/#strip-and-editor">Strip and editor</a> to open it automatically.</li>
+<li>In <a href="/dev/docs/viewer/#edit-a-picture">A9 View</a>, press <kbd>E</kbd> on any picture: the same tools come up in that window, and a picture that is not a capture is never changed (saving writes a copy next to it). There the Ellipse is <kbd>O</kbd>, because <kbd>E</kbd> leaves.</li>
+</ul>
+<h2 id="draw-something">Draw something<a class="anchor" href="#draw-something" aria-label="Link to Draw something">#</a></h2>
+<ol>
+<li>Choose a tool from the toolbar, or press its key.</li>
+<li>Drag on the picture. A line under the picture tells you what the tool does.</li>
+<li>Pick a colour and a width in the toolbar. They apply to what you draw next.</li>
+<li>Keep going, then press <kbd>Ctrl</kbd>+<kbd>S</kbd> or click <strong>Done</strong> to save. See <a href="/dev/docs/saving-and-revert/">Saving, Save as new and Revert</a>.</li>
+</ol>
+<p>The colours are Nine Red, Volt, Ink, White and Blue. The widths are Thin, Medium and Thick. The highlighter starts out Volt.</p>
+<h2 id="the-tools">The tools<a class="anchor" href="#the-tools" aria-label="Link to The tools">#</a></h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Tool</th><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>Select</td><td><kbd>V</kbd></td><td>Click a shape to select it, drag to move it, drag its handles to resize it. Change its colour or width, or press <kbd>Delete</kbd> to remove it.</td></tr>
+<tr><td>Arrow</td><td><kbd>A</kbd></td><td>Drag from the tail to where the head should be. The head is where you let go.</td></tr>
+<tr><td>Line</td><td><kbd>L</kbd></td><td>Drag out a straight line. Hold <kbd>Shift</kbd> to keep it level, upright or at 45 degrees. See <a href="#line-and-pen">Line and Pen</a>.</td></tr>
+<tr><td>Box</td><td><kbd>B</kbd></td><td>Drag out a rectangle outline. Double-click inside it to <a href="#words-in-a-box-or-an-ellipse">type in it</a>.</td></tr>
+<tr><td>Ellipse</td><td><kbd>E</kbd></td><td>Drag out an oval outline. Double-click inside it to type in it.</td></tr>
+<tr><td>Callout</td><td><kbd>K</kbd></td><td>Drag out a shape and type in it. See <a href="#callouts">Callouts</a>.</td></tr>
+<tr><td>Pen</td><td><kbd>P</kbd></td><td>Press and draw freehand. See <a href="#line-and-pen">Line and Pen</a>.</td></tr>
+<tr><td>Highlight</td><td><kbd>H</kbd></td><td>Drag over what matters. It paints a translucent band, Volt by default.</td></tr>
+<tr><td>Text</td><td><kbd>T</kbd></td><td>Click, type, then press <kbd>Enter</kbd> to finish. <kbd>Shift</kbd>+<kbd>Enter</kbd> starts a new line. <kbd>Esc</kbd> cancels. The width sets the text size.</td></tr>
+<tr><td>Steps</td><td><kbd>N</kbd></td><td>Each click drops the next numbered circle (1, 2, 3 …) in the current colour and width. Drag while you place one to pull a pointer tail out of it.</td></tr>
+<tr><td>Stamps</td><td><kbd>M</kbd></td><td>Pick a stamp (check, cross, question, exclamation or star) from the row that appears, then click to place it. Drag instead of clicking to size it as you place it.</td></tr>
+<tr><td>Blur</td><td><kbd>U</kbd></td><td>Drag over what to hide. It turns the area into flat blocks.</td></tr>
+<tr><td>Spotlight</td><td><kbd>S</kbd></td><td>Drag over what to show. The rest of the picture is dimmed. See <a href="#spotlight">Spotlight</a>.</td></tr>
+<tr><td>Magnify</td><td><kbd>G</kbd></td><td>Drag over a detail to enlarge it and lift it off the picture (Pro). See <a href="#magnify">Magnify</a>.</td></tr>
+<tr><td>Crop</td><td><kbd>C</kbd></td><td>Drag the region to keep, adjust it with the handles, then press <kbd>Enter</kbd>. <kbd>Esc</kbd> cancels.</td></tr>
+</tbody></table></div>
+<p>To fix a text, double-click it. Text uses Geist with a soft dark outline, so it reads on any background.</p>
+<h3 id="callouts">Callouts<a class="anchor" href="#callouts" aria-label="Link to Callouts">#</a></h3>
+<p>A callout is a note inside a shape, so it reads on top of a busy screenshot. Press <kbd>K</kbd>, drag out the shape and type: the cursor is already inside it. Click elsewhere, or press <kbd>Enter</kbd> or <kbd>Esc</kbd>, to finish. <kbd>Shift</kbd>+<kbd>Enter</kbd> starts a new line. Double-click a callout to change its words.</p>
+<p><figure class="shot"><img src="/dev/img/docs/mark-up-a-screenshot-callout-1x.webp" srcset="/dev/img/docs/mark-up-a-screenshot-callout-1x.webp 1x, /dev/img/docs/mark-up-a-screenshot-callout.webp 2x" width="1056" height="594" alt="Four callouts on a mock capture: a box, a rounded box, an ellipse and a speech bubble whose tail points at a button" loading="lazy" decoding="async"><figcaption>The four callout shapes. The speech bubble's tail points where you drag it.</figcaption></figure></p>
+<p>The row under the tools picks the shape (<strong>Box</strong>, <strong>Rounded box</strong>, <strong>Ellipse</strong> or <strong>Speech bubble</strong>) and <strong>Filled</strong> or <strong>Outline</strong>. A filled callout takes the colour you chose and writes in black or white, whichever reads on it; an outline one leaves the picture showing and writes in the colour. A9 Snap remembers your last choice. The width buttons set the text size.</p>
+<p>The words wrap to the shape&#39;s width. When they need more room the shape grows downward, and when you resize the shape they wrap again, so nothing spills outside it.</p>
+<p>A speech bubble has one extra handle at the tip of its tail. Drag it to point at anything; the tail leaves the nearest side of the bubble. Moving the bubble keeps the tip where it was pointing. Pull the tip back inside the bubble and there is no tail.</p>
+<h3 id="words-in-a-box-or-an-ellipse">Words in a box or an ellipse<a class="anchor" href="#words-in-a-box-or-an-ellipse" aria-label="Link to Words in a box or an ellipse">#</a></h3>
+<p>Double-click inside a <strong>Box</strong> or <strong>Ellipse</strong> you already drew to type in it. The words wrap the same way, and the shape stays an outline. Delete all the words and it is a plain outline again.</p>
+<h3 id="line-and-pen">Line and Pen<a class="anchor" href="#line-and-pen" aria-label="Link to Line and Pen">#</a></h3>
+<p><strong>Line</strong> draws a straight line with no head, in the colour and width you picked. Hold <kbd>Shift</kbd> while you drag, or while you drag one of its ends, to keep it level, upright or at 45 degrees.</p>
+<p><strong>Pen</strong> draws freehand. Each press, drag and release is one stroke. A9 Snap smooths the small jitters of a mouse without moving the line from where you drew it. Choose <strong>Select</strong> to move a stroke, drag its corners to resize it, change its colour or width, or delete it.</p>
+<p><figure class="shot"><img src="/dev/img/docs/mark-up-a-screenshot-pen-1x.webp" srcset="/dev/img/docs/mark-up-a-screenshot-pen-1x.webp 1x, /dev/img/docs/mark-up-a-screenshot-pen.webp 2x" width="1056" height="594" alt="A hand-drawn circle around a total and a straight line under a heading on a mock capture" loading="lazy" decoding="async"><figcaption>A pen stroke around one thing and a straight line under another.</figcaption></figure></p>
+<h3 id="spotlight">Spotlight<a class="anchor" href="#spotlight" aria-label="Link to Spotlight">#</a></h3>
+<p><strong>Spotlight</strong> draws the eye to one area without covering anything. Drag over what to show: everything else is dimmed, and what is inside stays exactly as it was.</p>
+<p><figure class="shot"><img src="/dev/img/docs/mark-up-a-screenshot-spotlight-1x.webp" srcset="/dev/img/docs/mark-up-a-screenshot-spotlight-1x.webp 1x, /dev/img/docs/mark-up-a-screenshot-spotlight.webp 2x" width="1056" height="594" alt="A mock capture dimmed everywhere except a rounded area around one panel, with a step and a callout beside it at full brightness" loading="lazy" decoding="async"><figcaption>One spotlight with a note beside it. Notes stay bright.</figcaption></figure></p>
+<p>Choose <strong>Rectangle</strong>, <strong>Rounded corners</strong> or <strong>Ellipse</strong>, and how strong the dimming is: <strong>Light</strong>, <strong>Medium</strong> (the usual) or <strong>Strong</strong>. Draw as many spotlights as you like: they share one dimming, so it is never darker between two of them. Select one to move, resize or delete it; delete the last one and the dimming is gone.</p>
+<p>Arrows, steps, text, callouts and everything else you draw stay at full brightness above the dimming. Blurred and redacted areas stay hidden inside a spotlight and outside it. With a <a href="#backgrounds">background</a>, only the capture is dimmed, not the backdrop around it.</p>
+<h3 id="magnify">Magnify<a class="anchor" href="#magnify" aria-label="Link to Magnify">#</a></h3>
+<p>With <a href="/dev/docs/pro/">A9 Snap Pro</a>, <strong>Magnify</strong> says &quot;just look at this part&quot; and shows it bigger. Press <kbd>G</kbd>, or pick <strong>Magnify</strong> in the toolbar, and drag over the detail. A bigger copy of that area appears over the spot it came from, with an outline and a shadow so it stands off the picture. Without Pro the tool carries a <strong>PRO</strong> badge, picking it opens the Pro sheet, and nothing is drawn or changed.</p>
+<p><figure class="shot"><img src="/dev/img/docs/mark-up-a-screenshot-magnify-1x.webp" srcset="/dev/img/docs/mark-up-a-screenshot-magnify-1x.webp 1x, /dev/img/docs/mark-up-a-screenshot-magnify.webp 2x" width="1056" height="594" alt="A mock invoice with a rounded enlarged copy of its button pulled to one side, a thin marker around the button and a line joining the two" loading="lazy" decoding="async"><figcaption>A detail, enlarged and pulled out to where there is room.</figcaption></figure></p>
+<p><strong>Pull it away.</strong> Drag the enlarged piece somewhere else and a thin marker stays around the area it came from, joined to the piece by a line, both in the outline colour. Drag the piece back near where it started and it snaps into place; the marker and line go away. The area it came from has its own handles once the piece is away, so you can move or resize it without moving the piece. Drag a corner of the piece to change how much it is enlarged. Select, move, resize, delete, undo and redo work as for any shape.</p>
+<p>The row under the tools has the choices, and A9 Snap remembers them:</p>
+<ul>
+<li><strong>Shape:</strong> rectangle, rounded corners or circle.</li>
+<li><strong>Magnify:</strong> a slider from 1.25x to 4x; it starts at 1.5x. The piece is the size of the area times this.</li>
+<li><strong>Outline:</strong> the colour swatches and the width buttons, or the <strong>No outline</strong> button. With no outline, the marker and line are still drawn in the colour.</li>
+<li><strong>Lift:</strong> <strong>Flat</strong> (no shadow), <strong>Raised</strong> (the usual) or <strong>High</strong>.</li>
+<li><strong>Behind:</strong> <strong>None</strong> (the usual), <strong>Dim</strong> or <strong>Blur</strong>, each <strong>Light</strong>, <strong>Medium</strong> or <strong>Strong</strong>.</li>
+</ul>
+<p><strong>How sharp it is.</strong> The piece is made from the capture&#39;s own pixels, smoothed as it is enlarged. A screenshot only holds the detail it holds: 1.5x to 2x looks crisp, and 4x on small text looks soft. A piece never grows past the picture: a large area at a large amount is enlarged only as far as it fits. It also stays inside the picture, so near an edge it shifts inward.</p>
+<p><strong>What is in the piece.</strong> It enlarges the picture itself. Arrows, text, callouts, stamps and other things you draw are not copied into it; draw them on top of the piece if you want them there. <strong>Blur and Redact always apply:</strong> anything you hid stays hidden inside the piece, whether you hid it before or after you magnified it.</p>
+<p><strong>Several at once, and with Spotlight.</strong> All the magnifiers and spotlights share one layer behind them. Every magnified piece and every spotlit area stays clear, and the rest is dimmed or blurred once, never twice. If they ask for different strengths, the strongest wins. The area a pulled-out piece came from is dimmed or blurred with the rest. With a <a href="#backgrounds">background</a>, the backdrop around the capture is never magnified, dimmed or blurred.</p>
+<h3 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to Steps">#</a></h3>
+<p>Steps are for showing someone how to do something. Click where step 1 goes, then step 2, and so on: the numbers count the steps in the order you placed them. The width sets the circle&#39;s size, and the number is black or white, whichever reads on the colour.</p>
+<p>Drag while you press to add a <strong>pointer tail</strong> that points at what the step is about. Select a step to move it, change its colour or width, or drag the end of its tail; drag the tail back onto the circle to remove it. <strong>Delete a step and the rest renumber</strong> (the step after 2 becomes 2), and undo and redo bring the old numbers back.</p>
+<h3 id="stamps">Stamps<a class="anchor" href="#stamps" aria-label="Link to Stamps">#</a></h3>
+<p>The stamps are drawn by A9 Snap in its own colours, not emoji, so they look the same everywhere: a check (Volt), a cross (Nine Red), a question (Blue), an exclamation (White) and a star (Volt). Pick one from the row that appears while the tool is on, then click to place it at a medium size. Select a stamp to move it, drag a corner handle to resize it (it stays square), change its colour, or, with the Select tool, click another stamp in the row to swap it.</p>
+<h3 id="drop-shadow">Drop shadow<a class="anchor" href="#drop-shadow" aria-label="Link to Drop shadow">#</a></h3>
+<p>The <strong>Shadow</strong> button in the top bar adds a soft shadow and a 40-pixel see-through margin around the picture you save, and around the copy on the clipboard. It is part of the document, so undo brings it back out, and with a crop the shadow goes around the cropped picture. The margin makes the saved file larger than the capture; the footer says so while it is on. Programs that can read a transparent PNG (chat apps, Word, browsers) show the shadow over their own background; a program that can only take a plain bitmap gets the picture on white.</p>
+<p>Turn on <strong>Drop shadow in the editor</strong> in <a href="/dev/docs/settings/#strip-and-editor">Strip and editor</a> to have every picture open with the shadow on. It is off by default.</p>
+<h3 id="blur">Blur<a class="anchor" href="#blur" aria-label="Link to Blur">#</a></h3>
+<p>Blur pixelates for real. The saved file holds flat blocks where the area was, not the picture with a layer on top, so nobody can lift the blur off later. Before you save, undo still brings the pixels back. After you save, see <a href="/dev/docs/saving-and-revert/#blur-is-permanent-in-the-saved-file">the note on originals</a>.</p>
+<h3 id="crop">Crop<a class="anchor" href="#crop" aria-label="Link to Crop">#</a></h3>
+<p>Drag a region, then press <kbd>Enter</kbd> to apply it. The footer shows the new size and the original size. Undo brings the whole picture back until you save.</p>
+<h2 id="backgrounds">Backgrounds<a class="anchor" href="#backgrounds" aria-label="Link to Backgrounds">#</a></h2>
+<p>With <a href="/dev/docs/pro/">A9 Snap Pro</a>, click <strong>Background</strong> in the toolbar to put the picture on a backdrop: room around it, a colour or a gradient behind it, rounded corners and a shadow. It is how a screenshot stops looking like a raw screenshot when you paste it into a chat, a document or a post. It works the same in the editor window and in <a href="/dev/docs/viewer/#edit-a-picture">A9 View</a>.</p>
+<p><figure class="shot"><img src="/dev/img/docs/mark-up-a-screenshot-background-1x.webp" srcset="/dev/img/docs/mark-up-a-screenshot-background-1x.webp 1x, /dev/img/docs/mark-up-a-screenshot-background.webp 2x" width="1180" height="820" alt="The editor with a capture on a blue and violet gradient, rounded corners and a soft shadow, and the Background settings under the toolbar" loading="lazy" decoding="async"><figcaption>A mock capture on a gradient backdrop, with the Background settings open.</figcaption></figure></p>
+<p>Clicking <strong>Background</strong> puts the picture on the style you used last, or the standard one the first time (64 pixels of room, the Ocean gradient, 12-pixel corners, a soft shadow). A row of settings opens under the toolbar, and the picture on screen changes as you move them:</p>
+<ul>
+<li><strong>Padding:</strong> 0 to 200 pixels around the picture.</li>
+<li><strong>Backdrop:</strong> None (see-through), a solid colour, one of eight gradients, or your own two-colour gradient with the two colour boxes at the end of the row.</li>
+<li><strong>Corners:</strong> 0 to 40 pixels of rounding on the picture.</li>
+<li><strong>Shadow:</strong> Off, Soft or Strong.</li>
+<li><strong>Shape:</strong> Auto (the same room on every side), 16:9, 4:3 or 1:1. The picture stays in the middle and the backdrop grows to fit the shape.</li>
+</ul>
+<p>Click <strong>Background</strong> again to take it off. Undo and redo work on it like on any other change, and dragging a slider is one undo step.</p>
+<p><strong>Share-ready</strong> is the same thing in one click: it puts the picture on the background you used last, without any settings in the way. Whatever you set is remembered between sessions, on this PC only.</p>
+<p>The order is crop first, then the background, so the backdrop always wraps the picture you are keeping. While the Crop tool is on, the background steps aside so you can see what you are cutting. The marks you drew (arrows, text, blur) stay on the picture, inside the backdrop.</p>
+<h3 id="what-gets-saved">What gets saved<a class="anchor" href="#what-gets-saved" aria-label="Link to What gets saved">#</a></h3>
+<p>The background is part of the picture you save, so it is in the file, in the copy on the clipboard, and in whatever you share or drag out after saving. The footer shows the size the file will have, for example <em>saved as 608 × 428 with a background</em>. A capture keeps its untouched original like after any edit: <strong>Revert</strong> brings back the plain picture, or open it again and change or remove the background. A picture that is not a capture follows the <a href="/dev/docs/viewer/#edit-a-picture">A9 View rules</a>: a copy named <em>(edited)</em> next to it, or <strong>Save as new capture</strong>.</p>
+<p>A backdrop of <strong>None</strong> with rounded corners or a shadow leaves see-through parts. A PNG keeps them. A JPG or BMP cannot, so when you save one the editor says so in a line under the toolbar, and the see-through parts are filled with white.</p>
+<p>A very large picture can be too big for a background (a side of more than 16,000 pixels). The editor says so and leaves the picture as it was. While a background is on, the plain <strong>Shadow</strong> button is off, because the background has its own shadow. In A9 View the small map for a zoomed picture is hidden while a background is on.</p>
+<p>Backgrounds are a Pro feature. Without Pro, <strong>Background</strong> and <strong>Share-ready</strong> carry a <strong>PRO</strong> badge, and clicking either opens the Pro sheet and changes nothing. There are no keyboard shortcuts for them and no setting to turn on: the last style is remembered by itself.</p>
+<h2 id="redact">Redact<a class="anchor" href="#redact" aria-label="Link to Redact">#</a></h2>
+<p>With <a href="/dev/docs/pro/">A9 Snap Pro</a>, press <kbd>R</kbd> or click <strong>Redact</strong> in the top bar to blur every email address, phone number and card number in the picture in one go, with your own <a href="/dev/docs/auto-redact/#my-patterns">patterns and words</a>. Each one becomes an ordinary Blur you can move, delete or undo, and the <strong>Hidden</strong> list at the top right says what found each. See <a href="/dev/docs/auto-redact/">Auto-redact</a>.</p>
+<h2 id="share">Share<a class="anchor" href="#share" aria-label="Link to Share">#</a></h2>
+<p>Click <strong>Share</strong> in the top bar (Pro) to send the picture to an app. A9 Snap saves what is on screen over the capture, as <strong>Done</strong> does, closes the editor and opens the Windows Share sheet on the saved file. Without Pro the button carries a <strong>PRO</strong> badge and opens the Pro sheet; nothing is saved. See <a href="/dev/docs/share/">Share to your apps</a>.</p>
+<h2 id="copy-text">Copy text<a class="anchor" href="#copy-text" aria-label="Link to Copy text">#</a></h2>
+<p>Click <strong>Copy text</strong> in the top bar to recognize the picture currently on screen with Windows&#39; built-in OCR and put the words on the clipboard as plain text. This includes an unsaved crop or annotation, so what you see is what gets recognized. The editor stays open, your document keeps its unsaved state, and no file is written. A9 Snap says <strong>Text copied</strong>, or <strong>No text found</strong> when there was nothing to read.</p>
+<h2 id="undo-redo-and-zoom">Undo, redo and zoom<a class="anchor" href="#undo-redo-and-zoom" aria-label="Link to Undo, redo and zoom">#</a></h2>
+<ul>
+<li><kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes. <kbd>Ctrl</kbd>+<kbd>Y</kbd> or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> redoes. They go back through the whole session, not just the last shape.</li>
+<li><kbd>Ctrl</kbd>+scroll zooms around the pointer. <kbd>Ctrl</kbd>+<kbd>0</kbd> shows the picture at 100%. The zoom button in the top bar switches between fit and 100%.</li>
+<li>Scroll to move around a zoomed picture. You can also hold <kbd>Space</kbd> and drag, or drag with the middle button.</li>
+</ul>
+<h2 id="where-to-go-next">Where to go next<a class="anchor" href="#where-to-go-next" aria-label="Link to Where to go next">#</a></h2>
+<ul>
+<li><a href="/dev/docs/saving-and-revert/">Saving, Save as new and Revert</a></li>
+<li><a href="/dev/docs/strip/">The recent captures strip</a></li>
+<li><a href="/dev/docs/keyboard-shortcuts/">Keyboard shortcuts</a></li>
+</ul>
+
+      <p class="docs-help">Something missing or wrong? <a href="/dev/docs/troubleshooting/#contact-a9-snap">Contact A9 Snap</a>.</p>
+      <nav class="docs-steps" aria-label="Previous and next page"><a class="docs-step prev" href="/dev/docs/strip/"><span class="docs-step-l">Previous</span><span>The recent captures strip</span></a><a class="docs-step next" href="/dev/docs/saving-and-revert/"><span class="docs-step-l">Next</span><span>Saving, Save as new and Revert</span></a></nav>
+    </article>
+    <nav class="docs-toc" aria-label="On this page"><h2 class="docs-toc-h">On this page</h2><ul><li class="d2"><a href="#open-a-capture-in-the-editor">Open a capture in the editor</a></li><li class="d2"><a href="#draw-something">Draw something</a></li><li class="d2"><a href="#the-tools">The tools</a></li><li class="d3"><a href="#callouts">Callouts</a></li><li class="d3"><a href="#words-in-a-box-or-an-ellipse">Words in a box or an ellipse</a></li><li class="d3"><a href="#line-and-pen">Line and Pen</a></li><li class="d3"><a href="#spotlight">Spotlight</a></li><li class="d3"><a href="#magnify">Magnify</a></li><li class="d3"><a href="#steps">Steps</a></li><li class="d3"><a href="#stamps">Stamps</a></li><li class="d3"><a href="#drop-shadow">Drop shadow</a></li><li class="d3"><a href="#blur">Blur</a></li><li class="d3"><a href="#crop">Crop</a></li><li class="d2"><a href="#backgrounds">Backgrounds</a></li><li class="d3"><a href="#what-gets-saved">What gets saved</a></li><li class="d2"><a href="#redact">Redact</a></li><li class="d2"><a href="#share">Share</a></li><li class="d2"><a href="#copy-text">Copy text</a></li><li class="d2"><a href="#undo-redo-and-zoom">Undo, redo and zoom</a></li><li class="d2"><a href="#where-to-go-next">Where to go next</a></li></ul></nav>
+  </main>
+</div>
+<footer>
+  <div class="wrap">
+    <span class="brand foot-brand" role="img" aria-label="A9 Snap"><svg class="mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect x=".5" y=".5" width="63" height="63" rx="15.5" fill="#17181B" stroke="#2A2C31"/><path d="M15 25V15h10M39 15h10v10M49 39v10H39M25 49H15V39" fill="none" stroke="#C8F31D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="6" fill="#E5484D"/></svg><svg class="a9" viewBox="0 0 68 64" aria-hidden="true"><path class="a" d="M0.03 54.91L13.43 8.62Q13.61 8 14.25 8L26.44 8Q27.08 8 27.26 8.62L30.35 19.29Q30.33 19.34 30.31 19.39Q27.97 25.93 30.1 32.54Q32.06 38.63 37.05 42.46L40.66 54.91Q40.75 55.25 40.58 55.56Q40.41 56 40.07 56Q39.96 56 39.84 56L28.87 56Q28.23 56 28.05 55.38L25.79 47.47L14.9 47.47L12.64 55.38Q12.46 56 11.82 56L0.85 56Q0.5 56 0.25 55.75Q0 55.5 0 55.15Q0 55.03 0.03 54.91ZM20.35 26.78L17.56 37.24L23.13 37.24Z"/><path fill="#E5484D" d="M65.87 34.57L55.18 55.53Q54.95 56 54.42 56L44.58 56Q44.23 56 43.98 55.75Q43.73 55.5 43.73 55.15Q43.73 54.94 43.82 54.76L49.03 44.54Q43.68 44.41 39.18 41.3Q34.08 37.77 32.19 31.87Q30.29 25.97 32.37 20.13Q34.46 14.29 39.66 10.93Q44.87 7.56 51.05 8Q57.22 8.55 61.83 12.71Q66.43 16.86 67.55 22.95Q68.68 29.05 65.87 34.57ZM56.89 26.27Q56.89 23.25 54.75 21.11Q52.61 18.96 49.58 18.96Q46.56 18.96 44.42 21.11Q42.27 23.25 42.27 26.27Q42.27 29.3 44.42 31.44Q46.56 33.58 49.58 33.58Q52.61 33.58 54.75 31.44Q56.89 29.3 56.89 26.27Z"/></svg><span class="snap">Snap</span><span class="by">An A9 Solutions product</span></span>
+    <div class="foot-links" role="navigation" aria-label="Footer"><a href="/dev/docs/">Manual</a><a href="/dev/docs/whats-new/">Changelog</a><a href="mailto:support@a9snap.com">support@a9snap.com</a><a class="ver" data-ver href="/dev/docs/whats-new/">v0.27.1</a></div>
+    <span class="mono">Point. Snap. Paste.</span>
+  </div>
+</footer>
+<script type="module" src="/dev/js/docs.js"></script>
+<script src="/dev/download.js" defer></script>
+</body>
+</html>

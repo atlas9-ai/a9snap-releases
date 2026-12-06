@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Pro features · A9 Snap Dev manual</title>
+<meta name="description" content="Pro adds paid features to A9 Snap with one payment and no subscription. Window, region and full-screen capture, the strip, the editor and A9 View stay free. Here is what Pro includes, how to get it, enter a key, move it to another PC, and what it sends.">
+<link rel="canonical" href="https://a9snap.com/dev/docs/pro/">
+<meta name="theme-color" content="#0B0C0E">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="A9 Snap">
+<meta property="og:title" content="Pro features · A9 Snap Manual">
+<meta property="og:description" content="Pro adds paid features to A9 Snap with one payment and no subscription. Window, region and full-screen capture, the strip, the editor and A9 View stay free. Here is what Pro includes, how to get it, enter a key, move it to another PC, and what it sends.">
+<meta property="og:url" content="https://a9snap.com/dev/docs/pro/">
+<meta property="og:image" content="https://a9snap.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/dev/css/chrome.css">
+<link rel="stylesheet" href="/dev/css/docs.css">
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+<p class="devnote" role="note" style="margin:0;padding:10px 16px;background:#17181B;border-bottom:1px solid #C8F31D;color:#C9CBD0;font:14px/1.5 Geist,system-ui,sans-serif;text-align:center"><strong style="color:#F4F2EE">Dev channel manual (version 0.27.1).</strong> It can describe features that the Stable and Microsoft Store versions don't have yet. <a href="/docs/" style="color:#C8F31D">Read the public manual</a>.</p>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="/" aria-label="A9 Snap home">
+        <svg class="mark" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect x=".5" y=".5" width="63" height="63" rx="15.5" fill="#17181B" stroke="#2A2C31"/><path d="M15 25V15h10M39 15h10v10M49 39v10H39M25 49H15V39" fill="none" stroke="#C8F31D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="6" fill="#E5484D"/></svg><svg class="a9" viewBox="0 0 68 64" aria-hidden="true"><path class="a" d="M0.03 54.91L13.43 8.62Q13.61 8 14.25 8L26.44 8Q27.08 8 27.26 8.62L30.35 19.29Q30.33 19.34 30.31 19.39Q27.97 25.93 30.1 32.54Q32.06 38.63 37.05 42.46L40.66 54.91Q40.75 55.25 40.58 55.56Q40.41 56 40.07 56Q39.96 56 39.84 56L28.87 56Q28.23 56 28.05 55.38L25.79 47.47L14.9 47.47L12.64 55.38Q12.46 56 11.82 56L0.85 56Q0.5 56 0.25 55.75Q0 55.5 0 55.15Q0 55.03 0.03 54.91ZM20.35 26.78L17.56 37.24L23.13 37.24Z"/><path fill="#E5484D" d="M65.87 34.57L55.18 55.53Q54.95 56 54.42 56L44.58 56Q44.23 56 43.98 55.75Q43.73 55.5 43.73 55.15Q43.73 54.94 43.82 54.76L49.03 44.54Q43.68 44.41 39.18 41.3Q34.08 37.77 32.19 31.87Q30.29 25.97 32.37 20.13Q34.46 14.29 39.66 10.93Q44.87 7.56 51.05 8Q57.22 8.55 61.83 12.71Q66.43 16.86 67.55 22.95Q68.68 29.05 65.87 34.57ZM56.89 26.27Q56.89 23.25 54.75 21.11Q52.61 18.96 49.58 18.96Q46.56 18.96 44.42 21.11Q42.27 23.25 42.27 26.27Q42.27 29.3 44.42 31.44Q46.56 33.58 49.58 33.58Q52.61 33.58 54.75 31.44Q56.89 29.3 56.89 26.27Z"/></svg><span class="snap">Snap</span>
+      </a>
+      <div class="links">
+        <a href="/#how">How it works</a>
+        <a href="/#recent">Recent</a>
+        <a href="/#editor">Editor</a>
+        <a href="/#pro">Pro</a>
+        <a href="/#faq">FAQ</a>
+        <a class="nav-manual" href="/dev/docs/" aria-current="page">Manual</a>
+        <a class="store-badge" data-store data-pl="nav" target="_blank" rel="noopener" href="https://apps.microsoft.com/detail/9PCRH2K2J7B5?mode=direct&amp;cid=direct"><img src="/dev/img/microsoft-store-badge-dark.svg" width="161" height="44" alt="Download from Microsoft Store"></a>
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="docs-shell wrap">
+  <aside class="docs-side">
+    <button class="docs-toggle" type="button" aria-expanded="false" aria-controls="docs-nav">Manual menu</button>
+    <div id="docs-nav" class="docs-nav-wrap">
+      <form class="docs-search" role="search" action="/dev/docs/" onsubmit="return false">
+        <label class="sr" for="docs-q">Search the manual</label>
+        <input id="docs-q" type="search" placeholder="Search the manual" autocomplete="off" spellcheck="false" aria-controls="docs-results" aria-describedby="docs-q-hint">
+        <span id="docs-q-hint" class="sr">Press the slash key to jump to search. Results appear below the box.</span>
+      </form>
+      <div id="docs-status" class="sr" role="status" aria-live="polite"></div>
+      <ul id="docs-results" class="docs-results" hidden></ul>
+      <nav class="docs-nav" aria-label="Manual">
+<div class="docs-group"><h2 class="docs-group-h">Start here</h2><ul><li><a href="/dev/docs/">Getting started</a></li><li><a href="/dev/docs/install/">Install A9 Snap</a></li><li><a href="/dev/docs/whats-new/">What's new</a></li></ul></div>
+<div class="docs-group"><h2 class="docs-group-h">Capture</h2><ul><li><a href="/dev/docs/take-a-screenshot/">Take a screenshot</a></li><li><a href="/dev/docs/where-screenshots-go/">Where screenshots go</a></li><li><a href="/dev/docs/secure-capture/">Secure capture</a></li><li><a href="/dev/docs/record-video/">Record video and GIF</a></li><li><a href="/dev/docs/scrolling-capture/">Scrolling capture</a></li><li><a href="/dev/docs/share/">Share to your apps</a></li><li><a href="/dev/docs/viewer/">A9 View</a></li></ul></div>
+<div class="docs-group"><h2 class="docs-group-h">Recent captures</h2><ul><li><a href="/dev/docs/strip/">The recent captures strip</a></li></ul></div>
+<div class="docs-group"><h2 class="docs-group-h">Editor</h2><ul><li><a href="/dev/docs/mark-up-a-screenshot/">Mark up a screenshot</a></li><li><a href="/dev/docs/saving-and-revert/">Saving, Save as new and Revert</a></li><li><a href="/dev/docs/auto-redact/">Auto-redact</a></li></ul></div>
+<div class="docs-group"><h2 class="docs-group-h">Settings</h2><ul><li><a href="/dev/docs/home-window/">The Home window</a></li><li><a href="/dev/docs/settings/">Settings sections</a></li><li><a href="/dev/docs/start-at-login/">Start at login</a></li><li><a href="/dev/docs/pro/" aria-current="page">Pro features</a></li></ul></div>
+<div class="docs-group"><h2 class="docs-group-h">Reference</h2><ul><li><a href="/dev/docs/keyboard-shortcuts/">Keyboard shortcuts</a></li><li><a href="/dev/docs/troubleshooting/">If something goes wrong</a></li><li><a href="/dev/docs/privacy/">Privacy</a></li><li><a href="/dev/docs/updates-and-channels/">Updates and channels</a></li></ul></div>
+      </nav>
+    </div>
+  </aside>
+  <main id="main" class="docs-main">
+    <article class="docs-article">
+      <p class="docs-crumb"><a href="/dev/docs/">Manual</a> · Settings</p>
+      <h1>Pro features</h1>
+      <p class="docs-lead">Pro adds paid features to A9 Snap with one payment and no subscription. Window, region and full-screen capture, the strip, the editor and A9 View stay free. Here is what Pro includes, how to get it, enter a key, move it to another PC, and what it sends.</p>
+      <p class="docs-updated">Last updated for A9 Snap 0.27.0</p>
+      <p>A9 Snap stays free for the basics: the hotkey, the picker (window, region and full-screen capture), the strip, the editor, A9 View (pictures, video playback and Ready to send for one picture) and Start at login need no account and no license. Copy text with <kbd>Alt</kbd>+<kbd>X</kbd> was free until 0.13.2 and is now part of Pro. <strong>Pro</strong> is for the extra features. It costs <strong>$14.99</strong>, once. It works on up to <strong>3 of your PCs</strong> and every update is included. There is a <strong>14-day money-back guarantee</strong>: write to the address in your purchase email and the payment is refunded.</p>
+<p>Open <strong>Settings › Pro</strong> in the Home window (click <strong>Settings</strong> in the left-hand menu, then <strong>Pro</strong>). The page is titled <strong>Pro features</strong>. With Pro on, the top card says <strong>Pro license activated</strong>, shows how many of your 3 PCs the key is on, and has <strong>Deactivate this PC</strong>. Without it, the card says <strong>A9 Snap Pro</strong> and has <strong>Get Pro, $14.99</strong>, <strong>Enter key</strong> and <strong>Restore purchase</strong>.</p>
+<h2 id="what-pro-includes">What Pro includes<a class="anchor" href="#what-pro-includes" aria-label="Link to What Pro includes">#</a></h2>
+<p>Pro lists its features in three groups. The <strong>Pro features</strong> page in the app reads the same.</p>
+<h3 id="keep-it-private">Keep it private<a class="anchor" href="#keep-it-private" aria-label="Link to Keep it private">#</a></h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Feature</th><th scope="col">What it does</th><th scope="col"></th></tr></thead><tbody>
+<tr><td><strong><a href="/dev/docs/secure-capture/">Secure capture</a></strong></td><td>Capture sensitive windows and screens without noting where they came from.</td><td>Included</td></tr>
+<tr><td><strong><a href="/dev/docs/secure-capture/#secure-vault">Secure vault</a></strong></td><td>Keep secure captures encrypted and open them with Windows Hello.</td><td>Included</td></tr>
+<tr><td><strong><a href="/dev/docs/secure-capture/#always-secure-for-chosen-apps">Always secure for chosen apps</a></strong></td><td>Captures of the apps you pick go secure automatically.</td><td>Included</td></tr>
+<tr><td><strong><a href="/dev/docs/auto-redact/">Auto-redact</a></strong></td><td>Spot email addresses, phone numbers and card numbers and blur them before you share.</td><td>Included</td></tr>
+<tr><td><strong><a href="/dev/docs/auto-redact/#my-patterns">Custom redact patterns</a></strong></td><td>Teach Auto-redact your own patterns and words, and share the list with your team.</td><td>Included</td></tr>
+<tr><td><strong><a href="/dev/docs/strip/#search-inside-screenshots-pro">Search inside screenshots</a></strong></td><td>Find a capture by the words in the picture, read on your PC.</td><td>Included</td></tr>
+</tbody></table></div>
+<h3 id="capture-more">Capture more<a class="anchor" href="#capture-more" aria-label="Link to Capture more">#</a></h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Feature</th><th scope="col">What it does</th><th scope="col"></th></tr></thead><tbody>
+<tr><td><strong><a href="/dev/docs/record-video/">Video and GIF capture</a></strong></td><td>Record a region or a window and paste it like a picture.</td><td>Included</td></tr>
+<tr><td><strong><a href="/dev/docs/record-video/#click-highlights">Click highlights in recordings</a></strong></td><td>A ring marks each click in a recording, so people can see what you pressed.</td><td>Included</td></tr>
+<tr><td><strong><a href="/dev/docs/viewer/#trim-pro">Trim videos</a></strong></td><td>Cut the start and end off a recording and save it as a new file. The original stays.</td><td>Included</td></tr>
+<tr><td><strong><a href="/dev/docs/scrolling-capture/">Scrolling capture</a></strong></td><td>Capture a whole page or long list as one tall picture.</td><td>Included</td></tr>
+<tr><td><strong><a href="/dev/docs/take-a-screenshot/#copy-text-instead-with-ocr">Copy text</a></strong></td><td>Pick part of the screen and its words go to the clipboard.</td><td>Included</td></tr>
+</tbody></table></div>
+<h3 id="polish-and-send">Polish and send<a class="anchor" href="#polish-and-send" aria-label="Link to Polish and send">#</a></h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Feature</th><th scope="col">What it does</th><th scope="col"></th></tr></thead><tbody>
+<tr><td><strong><a href="/dev/docs/mark-up-a-screenshot/#magnify">Magnify</a></strong></td><td>Enlarge part of a picture and lift it off the page, so people look just there.</td><td>Included</td></tr>
+<tr><td><strong><a href="/dev/docs/mark-up-a-screenshot/#backgrounds">Backgrounds</a></strong></td><td>Put a picture on a backdrop with padding, rounded corners and a shadow.</td><td>Included</td></tr>
+<tr><td><strong><a href="/dev/docs/share/">Send to your apps</a></strong></td><td>Send a capture to the apps you work in, in one click.</td><td>Included</td></tr>
+<tr><td><strong><a href="/dev/docs/viewer/#batch-and-side-by-side-pro">Batch send-ready and side by side</a></strong></td><td>Make a folder of pictures ready to send at once, or put two side by side in one.</td><td>Included</td></tr>
+</tbody></table></div>
+<p><figure class="shot"><img src="/dev/img/docs/pro-features-page-1x.webp" srcset="/dev/img/docs/pro-features-page-1x.webp 1x, /dev/img/docs/pro-features-page.webp 2x" width="728" height="1386" alt="The Pro features page with Pro on: Pro license activated, the fifteen features and how to use Secure capture" loading="lazy" decoding="async"><figcaption>The Pro features page with Pro on, on mock data.</figcaption></figure></p>
+<p><strong>Secure capture</strong>, <strong>Secure vault</strong>, <strong>Always secure for chosen apps</strong>, <strong>Auto-redact</strong>, <strong>Custom redact patterns</strong>, <strong>Search inside screenshots</strong>, <strong>Video and GIF capture</strong>, <strong>Click highlights in recordings</strong>, <strong>Trim videos</strong>, <strong>Scrolling capture</strong>, <strong>Copy text</strong>, <strong>Magnify</strong>, <strong>Backgrounds</strong>, <strong>Send to your apps</strong> and <strong>Batch send-ready and side by side</strong> are in A9 Snap today. With Pro on, their rows on the <strong>Pro features</strong> page say how to use them, each with a <strong>How to use</strong> link:</p>
+<ul>
+<li><strong>Secure capture:</strong> press <kbd>Alt</kbd>+<kbd>Z</kbd>, then <kbd>S</kbd>, or use <strong>Secure capture</strong> in the sidebar. See its <a href="/dev/docs/secure-capture/">manual page</a>.</li>
+<li><strong>Secure vault:</strong> turn on <strong>Encrypt secure captures</strong> in Settings, Saving, Secure screenshots. Open the vault from the tray or the <strong>Open vault</strong> button on its row; Windows Hello unlocks it. See <a href="/dev/docs/secure-capture/#secure-vault">Secure vault</a>.</li>
+<li><strong>Always secure for chosen apps:</strong> in Settings, Saving, Secure screenshots, choose <strong>Add app</strong>. Captures of that app start secure; press <kbd>S</kbd> to take one normally. See <a href="/dev/docs/secure-capture/#always-secure-for-chosen-apps">Always secure</a>.</li>
+<li><strong>Auto-redact:</strong> in the editor, press <kbd>R</kbd> or click <strong>Redact</strong>; or turn on <strong>Redact every capture</strong> in Settings, Auto-redact. See <a href="/dev/docs/auto-redact/">Auto-redact</a>.</li>
+<li><strong>Custom redact patterns:</strong> in Settings, Auto-redact, add a pattern or a starter under <strong>My patterns</strong>, or a name under <strong>Words to always hide</strong>. See <a href="/dev/docs/auto-redact/#my-patterns">My patterns</a>.</li>
+<li><strong>Search inside screenshots:</strong> type in the strip&#39;s search box (<kbd>Ctrl</kbd>+<kbd>F</kbd> or <kbd>/</kbd>). A9 Snap reads the words in your captures on this PC. See <a href="/dev/docs/strip/#search-inside-screenshots-pro">Search inside screenshots</a>.</li>
+<li><strong>Video and GIF capture:</strong> <kbd>Alt</kbd>+<kbd>Z</kbd>, choose an area, then <kbd>R</kbd>. <kbd>Alt</kbd>+<kbd>Z</kbd> again to stop. See <a href="/dev/docs/record-video/">Record video and GIF</a>.</li>
+<li><strong>Click highlights in recordings:</strong> on while <strong>Highlight clicks</strong> is on in Settings, Recording. Pick the two colours and the size there. See <a href="/dev/docs/record-video/#click-highlights">Click highlights</a>.</li>
+<li><strong>Trim videos:</strong> open a video in A9 View and press <kbd>E</kbd>, drag the two handles, then choose <strong>Save trimmed video</strong>. It saves the part you keep as a new recording and never changes the original. It works on MP4, M4V and MOV files that hold H.264 picture and AAC sound (or none), which is what A9 Snap records. See <a href="/dev/docs/viewer/#trim-pro">Trim</a>.</li>
+<li><strong>Scrolling capture:</strong> <kbd>Alt</kbd>+<kbd>Z</kbd>, then <kbd>L</kbd>, then click a window or drag a region. It scrolls and stitches by itself; <strong>Stop</strong> or <kbd>Esc</kbd> ends it. See <a href="/dev/docs/scrolling-capture/">Scrolling capture</a>.</li>
+<li><strong>Copy text:</strong> press <kbd>Alt</kbd>+<kbd>X</kbd>, or choose <strong>Copy text</strong> on the Quick capture page. Pick part of the screen and its words go to the clipboard. See <a href="/dev/docs/take-a-screenshot/#copy-text-instead-with-ocr">Copy text</a>. Copying the text of a picture you already took, from the strip&#39;s right-click menu or the editor&#39;s <strong>Copy text</strong> button, stays free.</li>
+<li><strong>Magnify:</strong> in the editor, pick <strong>Magnify</strong> or press <kbd>G</kbd>, then drag over the part to enlarge. See <a href="/dev/docs/mark-up-a-screenshot/#magnify">Magnify</a>.</li>
+<li><strong>Backgrounds:</strong> in the editor, click <strong>Background</strong>, or <strong>Share-ready</strong> for the style you used last. See <a href="/dev/docs/mark-up-a-screenshot/#backgrounds">Backgrounds</a>.</li>
+<li><strong>Send to your apps:</strong> click <strong>Share</strong> on the confirmation, press <kbd>H</kbd> in the strip, or click <strong>Share</strong> in the editor. See <a href="/dev/docs/share/">Share to your apps</a>.</li>
+<li><strong>Batch send-ready and side by side:</strong> in A9 View, press <kbd>P</kbd>. Pick pictures in the thumbnail strip with <kbd>Ctrl</kbd>+click or <kbd>Shift</kbd>+click, then press <strong>Make N pictures ready</strong>. For two pictures, right-click and choose <strong>Compare with…</strong>. See <a href="/dev/docs/viewer/#batch-and-side-by-side-pro">Batch and side by side</a>.</li>
+</ul>
+<p>When you use a Pro feature without Pro, A9 Snap shows a small sheet: <em>&quot;{Feature} is part of A9 Snap Pro&quot;</em>, with <strong>Get Pro, $14.99</strong>, <strong>Enter key</strong> and <strong>Not now</strong>. <strong>Not now</strong> closes it and nothing else happens.</p>
+<h2 id="buy-pro">Buy Pro<a class="anchor" href="#buy-pro" aria-label="Link to Buy Pro">#</a></h2>
+<p>There are two ways to buy, and both give you the same key by email:</p>
+<ul>
+<li><strong>In the app:</strong> <strong>Settings › Pro</strong>, then <strong>Get Pro, $14.99</strong>.</li>
+<li><strong>On a9snap.com:</strong> the <strong>Get Pro, $14.99</strong> button in the Pro section of a9snap.com. It opens Stripe&#39;s checkout in the same tab, and after you pay it brings you to a page that says how to use your key.</li>
+</ul>
+<p>Either way the payment is handled by Stripe, and your key arrives by email. To use it, follow <strong>Enter a key</strong> below.</p>
+<h2 id="get-pro">Get Pro<a class="anchor" href="#get-pro" aria-label="Link to Get Pro">#</a></h2>
+<p>In the app:</p>
+<ol>
+<li>Press <strong>Get Pro, $14.99</strong>. Your browser opens the checkout. The payment is handled by Stripe; A9 Snap never sees your card.</li>
+<li>Pay. A9 Snap waits for the payment and turns Pro on by itself, with no restart. The <strong>Pro features</strong> page says <strong>Finish paying in your browser</strong> while it waits, for up to 15 minutes. <strong>Stop waiting</strong> ends it.</li>
+<li>A key arrives by email as well. Keep it: you need it to put Pro on another PC.</li>
+<li>The first time Pro is on, the Home window says <strong>Secure capture is ready. Press Alt+Z, then S.</strong> with a <strong>Try it</strong> button, and the picker&#39;s key hint comes back for your next 5 captures.</li>
+</ol>
+<p>If the page says checkout isn&#39;t available, try again a little later.</p>
+<h2 id="enter-a-key">Enter a key<a class="anchor" href="#enter-a-key" aria-label="Link to Enter a key">#</a></h2>
+<p>Open <strong>Settings › Pro</strong>, paste the key from your purchase email into <strong>Have a key?</strong> and press <strong>Enter key</strong>. Pro turns on at once. The key looks like <code>A9-XXXX-XXXX-XXXX</code>, and capitals, spaces and missing dashes don&#39;t matter.</p>
+<p>If the key is already on three PCs, A9 Snap shows the license server&#39;s message as it is. To use the key here, press <strong>Deactivate this PC</strong> on one of the others, or write to the address in your purchase email.</p>
+<h2 id="restore-a-purchase">Restore a purchase<a class="anchor" href="#restore-a-purchase" aria-label="Link to Restore a purchase">#</a></h2>
+<p>Paid from this PC and Pro hasn&#39;t turned on, or you reinstalled Windows? Press <strong>Restore purchase</strong>. A9 Snap asks the license server whether a payment made from this PC went through and takes the key without you typing it. If nothing is found, use <strong>Enter key</strong> with the key from your email, which was sent when you paid.</p>
+<h2 id="moving-pro-to-another-pc">Moving Pro to another PC<a class="anchor" href="#moving-pro-to-another-pc" aria-label="Link to Moving Pro to another PC">#</a></h2>
+<p>On the PC that has it, open <strong>Settings › Pro</strong> and press <strong>Deactivate this PC</strong>. That PC goes back to Free and the seat is free again. Then enter the key on the new PC.</p>
+<h2 id="refunds">Refunds<a class="anchor" href="#refunds" aria-label="Link to Refunds">#</a></h2>
+<p>A refunded payment turns the key off. A9 Snap finds out at its next check, which is when it starts and once a day, and then shows <strong>Free</strong> with a line saying why. Your captures are untouched.</p>
+<h2 id="the-license-check">The license check<a class="anchor" href="#the-license-check" aria-label="Link to The license check">#</a></h2>
+<p>Free never makes a license check. Once a key is on your PC, A9 Snap asks the license server whether it is still good when it starts and then once a day, never in the middle of a capture. If your PC is offline, Pro keeps working for <strong>30 days</strong> from the last good answer, and then waits for a connection. See <a href="/dev/docs/privacy/#the-license-check">Privacy</a> for exactly what is sent.</p>
+<h2 id="where-the-key-is-kept">Where the key is kept<a class="anchor" href="#where-the-key-is-kept" aria-label="Link to Where the key is kept">#</a></h2>
+<p>In <code>pro-license.json</code> in <code>%APPDATA%\ai.atlas9.a9snap</code>, beside your settings (the Microsoft Store version keeps its settings in its own folder). It holds the key, the license server&#39;s last answer and a time stamp. Delete the file and the PC is Free again; the seat stays used until you deactivate it or write to us.</p>
+
+      <p class="docs-help">Something missing or wrong? <a href="/dev/docs/troubleshooting/#contact-a9-snap">Contact A9 Snap</a>.</p>
+      <nav class="docs-steps" aria-label="Previous and next page"><a class="docs-step prev" href="/dev/docs/updates-and-channels/"><span class="docs-step-l">Previous</span><span>Updates and channels</span></a><a class="docs-step next" href="/dev/docs/secure-capture/"><span class="docs-step-l">Next</span><span>Secure capture</span></a></nav>
+    </article>
+    <nav class="docs-toc" aria-label="On this page"><h2 class="docs-toc-h">On this page</h2><ul><li class="d2"><a href="#what-pro-includes">What Pro includes</a></li><li class="d3"><a href="#keep-it-private">Keep it private</a></li><li class="d3"><a href="#capture-more">Capture more</a></li><li class="d3"><a href="#polish-and-send">Polish and send</a></li><li class="d2"><a href="#buy-pro">Buy Pro</a></li><li class="d2"><a href="#get-pro">Get Pro</a></li><li class="d2"><a href="#enter-a-key">Enter a key</a></li><li class="d2"><a href="#restore-a-purchase">Restore a purchase</a></li><li class="d2"><a href="#moving-pro-to-another-pc">Moving Pro to another PC</a></li><li class="d2"><a href="#refunds">Refunds</a></li><li class="d2"><a href="#the-license-check">The license check</a></li><li class="d2"><a href="#where-the-key-is-kept">Where the key is kept</a></li></ul></nav>
+  </main>
+</div>
+<footer>
+  <div class="wrap">
+    <span class="brand foot-brand" role="img" aria-label="A9 Snap"><svg class="mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect x=".5" y=".5" width="63" height="63" rx="15.5" fill="#17181B" stroke="#2A2C31"/><path d="M15 25V15h10M39 15h10v10M49 39v10H39M25 49H15V39" fill="none" stroke="#C8F31D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="6" fill="#E5484D"/></svg><svg class="a9" viewBox="0 0 68 64" aria-hidden="true"><path class="a" d="M0.03 54.91L13.43 8.62Q13.61 8 14.25 8L26.44 8Q27.08 8 27.26 8.62L30.35 19.29Q30.33 19.34 30.31 19.39Q27.97 25.93 30.1 32.54Q32.06 38.63 37.05 42.46L40.66 54.91Q40.75 55.25 40.58 55.56Q40.41 56 40.07 56Q39.96 56 39.84 56L28.87 56Q28.23 56 28.05 55.38L25.79 47.47L14.9 47.47L12.64 55.38Q12.46 56 11.82 56L0.85 56Q0.5 56 0.25 55.75Q0 55.5 0 55.15Q0 55.03 0.03 54.91ZM20.35 26.78L17.56 37.24L23.13 37.24Z"/><path fill="#E5484D" d="M65.87 34.57L55.18 55.53Q54.95 56 54.42 56L44.58 56Q44.23 56 43.98 55.75Q43.73 55.5 43.73 55.15Q43.73 54.94 43.82 54.76L49.03 44.54Q43.68 44.41 39.18 41.3Q34.08 37.77 32.19 31.87Q30.29 25.97 32.37 20.13Q34.46 14.29 39.66 10.93Q44.87 7.56 51.05 8Q57.22 8.55 61.83 12.71Q66.43 16.86 67.55 22.95Q68.68 29.05 65.87 34.57ZM56.89 26.27Q56.89 23.25 54.75 21.11Q52.61 18.96 49.58 18.96Q46.56 18.96 44.42 21.11Q42.27 23.25 42.27 26.27Q42.27 29.3 44.42 31.44Q46.56 33.58 49.58 33.58Q52.61 33.58 54.75 31.44Q56.89 29.3 56.89 26.27Z"/></svg><span class="snap">Snap</span><span class="by">An A9 Solutions product</span></span>
+    <div class="foot-links" role="navigation" aria-label="Footer"><a href="/dev/docs/">Manual</a><a href="/dev/docs/whats-new/">Changelog</a><a href="mailto:support@a9snap.com">support@a9snap.com</a><a class="ver" data-ver href="/dev/docs/whats-new/">v0.27.1</a></div>
+    <span class="mono">Point. Snap. Paste.</span>
+  </div>
+</footer>
+<script type="module" src="/dev/js/docs.js"></script>
+<script src="/dev/download.js" defer></script>
+</body>
+</html>

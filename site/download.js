@@ -1,9 +1,11 @@
-/* The version text on the page follows the newest Dev build, with no site redeploy.
+/* The version text on the page follows the newest STABLE version, never a Dev build.
  *
  * index.html ships a static "Free · Windows 10 and 11 · v…" line and a static footer version, both written by the build
- * from the app's own version. This script only ever RAISES them from the Dev channel manifest, the same file the app's
- * update check reads: a manifest newer than the page's version replaces the version; one with the same version or an
- * older one changes nothing. If the fetch fails, or the manifest is not what we expect, nothing changes. It never touches
+ * from the app's own version. The public site describes Stable and is published when a version is promoted
+ * (docs/specs/site-follows-stable/SPEC.md), so this script reads the Stable channel manifest, the file the app's update
+ * check reads on the Stable channel, and only ever RAISES them: a manifest newer than the page's version replaces the
+ * version (a promotion reaches the label the moment it happens); one with the same version or an older one changes
+ * nothing. A Dev release is on channels/dev.json only, so it never changes what this page says. If the fetch fails, or the manifest is not what we expect, nothing changes. It never touches
  * a link: the installer button ([data-dl], on the install page) points at the license server's /download/snap/go, which
  * counts the click and redirects to the newest installer (js/track.js tags it).
  *
@@ -18,7 +20,7 @@
 })(self, function () {
   // raw.githubusercontent.com answers with Access-Control-Allow-Origin: *, so a9snap.com may read it. (Pages does
   // not serve channels/ on this domain, and a copy there would go stale.)
-  var MANIFEST = "https://raw.githubusercontent.com/atlas9-ai/a9snap-releases/main/channels/dev.json";
+  var MANIFEST = "https://raw.githubusercontent.com/atlas9-ai/a9snap-releases/main/channels/stable.json";
   // Only trust a manifest that points at a release of our own releases repo.
   var RELEASE = /^(https:\/\/github\.com\/atlas9-ai\/a9snap-releases\/releases\/download\/v\d+\.\d+\.\d+[0-9A-Za-z.-]*\/)[^/]+$/;
   var VERSION = /^\d+\.\d+\.\d+[0-9A-Za-z.-]*$/;

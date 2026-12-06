@@ -15,6 +15,10 @@
   "w": 1180,
   "h": 820
  },
+ "mark-up-a-screenshot-magnify": {
+  "w": 1056,
+  "h": 594
+ },
  "mark-up-a-screenshot-pen": {
   "w": 1056,
   "h": 594
@@ -25,7 +29,7 @@
  },
  "pro-features-page": {
   "w": 728,
-  "h": 1315
+  "h": 1386
  },
  "quick-capture-page": {
   "w": 1000,
@@ -53,7 +57,7 @@
  },
  "settings-saving": {
   "w": 713,
-  "h": 884
+  "h": 975
  },
  "settings-secure": {
   "w": 713,
@@ -61,7 +65,7 @@
  },
  "settings-shortcuts": {
   "w": 728,
-  "h": 403
+  "h": 565
  },
  "settings-strip": {
   "w": 728,
@@ -69,15 +73,15 @@
  },
  "settings-updates": {
   "w": 728,
-  "h": 288
+  "h": 378
  },
  "start-at-login-blocked": {
   "w": 728,
   "h": 258
  },
  "strip-selected": {
-  "w": 1548,
-  "h": 266
+  "w": 1188,
+  "h": 470
  },
  "take-a-screenshot-picker": {
   "w": 880,

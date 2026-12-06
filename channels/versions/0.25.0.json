@@ -1,0 +1,13 @@
+{
+  "version": "0.25.0",
+  "notes": "- **The colour under the loupe,** free. The magnifier shows the pixel's colour. Press **C** to copy it as `#RRGGBB`, or **Shift+C** for `rgb(r, g, b)`; the picker closes without taking a picture.\n- **QR codes in a capture,** free. When a new capture holds a QR code, the confirmation gains **QR code found** with **Copy**, and **Open link** with the site's name when it is a single web address. The search runs on your PC after the picture is saved and copied. Secure captures are not searched. A9 View's info panel shows the same line. **Look for QR codes in captures** in Saving switches it off.\n- **Capture after a delay,** free, so an open menu or dropdown can be in the picture: from the tray or the Quick capture page, a 3, 5 or 10 second countdown, then the usual picker. The number never takes the keyboard or a click and is never in the picture.\n- **No delay hotkey until you set one.** Settings, Shortcuts has a row for it; it starts as Not set, so no new global key appears on its own. The recent captures strip keeps Alt+Shift+Z.\n- **Manual.** Take a screenshot covers the three; Keyboard shortcuts, Settings, Privacy, the Home window and A9 View are updated.\n- **Tests.** Unit tests cover the colour at 125% and 150%, QR codes (one, several, turned, small, none), which links may be opened, and the countdown and its hotkey; `scripts/e2e/small-pack.mjs` runs the three on the real app.",
+  "pub_date": "2026-12-06T00:09:23Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNTF0a0tNMExDb0pnVkZNK3ljYUFHU1VQdmRmVWVuUXJPRjdZZlk2SjF3YjNyTWJLaG9lSXZCQkhoeG4wdFVaUWZra0ZMRW1UeEpLWHQycXhFcmRrMnYweU0xZHk0L0FRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTE1NzUwCWZpbGU6QTkgU25hcF8wLjI1LjBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMjUuMApvTDdnZ2pldGVHRlZDakV2VXRJMUd3TzZ0YUErdElGRnZLdWtMZkdsSDhCU0hxQ054TlF0bTBYWkhJdXN1V0kyQ0J6SmFvb0N5c0lZT1lvYXJxczhEUT09Cg==",
+      "url": "https://github.com/atlas9-ai/a9snap-releases/releases/download/v0.25.0/A9Snap_0.25.0_x64-setup.exe"
+    }
+  },
+  "installer_sha256": "778239af8dae3ad4313c09ac44283baa488f1970d4fd7f876e65a6b12ca18095",
+  "installer_size": 4831562
+}
